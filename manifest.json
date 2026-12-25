@@ -5,8 +5,8 @@
   "description": "سیستم جامع مدیریت شرکت گاز مایع امین‌الله احمدزی (اعتماد، کیفیت، رضایت)",
   "lang": "fa-AF",
   "dir": "rtl",
-  "start_url": "/AAGC-LPG/index.html",
-  "scope": "/AAGC-LPG/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait",
@@ -14,28 +14,15 @@
   "theme_color": "#0B2545",
   "categories": ["business", "finance", "productivity"],
   "prefer_related_applications": false,
-  "related_applications": [
-    {
-      "platform": "play",
-      "id": "com.ahmadzailpg.aagc",
-      "url": "https://github.io"
-    }
-  ],
-  "launch_handler": {
-    "client_mode": ["focus-existing", "auto"]
-  },
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
   "icons": [
     {
-      "src": "https://github.io",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://github.io",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -45,10 +32,10 @@
     {
       "name": "صدور بل و فروش (فاز ۲)",
       "short_name": "صدور بل",
-      "url": "/AAGC-LPG/AAGC_Phase2_Operations_Sales.html",
+      "url": "./AAGC_Phase2_Operations_Sales.html",
       "icons": [
         {
-          "src": "https://github.io",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -57,10 +44,10 @@
     {
       "name": "پنل مدیریت VIP (فاز ۱)",
       "short_name": "مدیریت VIP",
-      "url": "/AAGC-LPG/AAGC_Phase1_VIP_Core.html",
+      "url": "./AAGC_Phase1_VIP_Core.html",
       "icons": [
         {
-          "src": "https://github.io",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -69,38 +56,14 @@
     {
       "name": "ربات‌ها و بکاپ (فاز ۴)",
       "short_name": "ربات‌ها",
-      "url": "/AAGC-LPG/AAGC_Phase4_MasterBots_StealthBackup.html",
+      "url": "./AAGC_Phase4_MasterBots_StealthBackup.html",
       "icons": [
         {
-          "src": "https://github.io",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
-    }
-  ],
-  "share_target": {
-    "action": "/AAGC-LPG/AAGC_Phase2_Operations_Sales.html",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  },
-  "file_handlers": [
-    {
-      "action": "/AAGC-LPG/index.html",
-      "accept": {
-        "text/csv": [".csv"],
-        "application/json": [".json"]
-      }
-    }
-  ],
-  "protocol_handlers": [
-    {
-      "protocol": "web+aagc",
-      "url": "/AAGC-LPG/index.html?action=%s"
     }
   ]
 }

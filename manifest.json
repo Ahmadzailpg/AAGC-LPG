@@ -1,21 +1,23 @@
 {
+  "id": "/AAGC-LPG/",
   "name": "AAGC ERP - Aminullah Ahmadzai Liquified Gas Company",
   "short_name": "AAGC Gas",
-  "description": "سیستم جامع مدیریت شرکت گاز مایع امین‌الله احمدزی",
-  "start_url": "./index.html",
+  "description": "سیستم جامع مدیریت شرکت گاز مایع امین‌ الله احمدزی",
+  "start_url": "/AAGC-LPG/index.html",
+  "scope": "/AAGC-LPG/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050E1D",
   "theme_color": "#0B2545",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "https://github.io",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "https://github.io",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

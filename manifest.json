@@ -2,7 +2,7 @@
   "id": "/AAGC-LPG/",
   "name": "AAGC ERP - Aminullah Ahmadzai Liquified Gas Company",
   "short_name": "AAGC",
-  "description": "سیستم جامع مدیریت شرکت گاز مایع امین ‌الله احمدزی (اعتماد، کیفیت، رضایت)",
+  "description": "سیستم جامع مدیریت شرکت گاز مایع امین‌الله احمدزی (اعتماد، کیفیت، رضایت)",
   "lang": "fa-AF",
   "dir": "rtl",
   "start_url": "/AAGC-LPG/index.html",
@@ -14,6 +14,13 @@
   "theme_color": "#0B2545",
   "categories": ["business", "finance", "productivity"],
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "com.ahmadzailpg.aagc",
+      "url": "https://github.io"
+    }
+  ],
   "launch_handler": {
     "client_mode": ["focus-existing", "auto"]
   },

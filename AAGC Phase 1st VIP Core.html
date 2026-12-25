@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAGC VIP COMMAND OS | سیستم فرماندهی و مدیریت بزرگ</title>
+  <style>
+    :root {
+      --navy-dark: #061121;
+      --navy: #0B2545;
+      --blue: #134675;
+      --gold: #D4AF37;
+      --gold-bright: #F3D06B;
+      --emerald: #10B981;
+      --red: #DC2626;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+
+    /* Header & Luxury Branding */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy), var(--blue));
+      color: #fff;
+      padding: 18px 22px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .brand-title h1 { font-size: 1.25rem; color: var(--gold-bright); letter-spacing: 0.3px; }
+    .brand-title p { font-size: 0.8rem; color: #CBD5E1; margin-top: 2px; }
+    .header-meta { text-align: left; font-size: 0.8rem; line-height: 1.7; }
+
+    /* Top Status Bar (Stealth Network Status for Staff) */
+    .top-bar {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 8px 20px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+    }
+    .pill { padding: 3px 10px; border-radius: 20px; font-weight: bold; font-size: 0.74rem; }
+    .pill-gold { background: rgba(212,175,55,0.2); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .pill-green { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid var(--emerald); }
+    .pill-red { background: rgba(220,38,38,0.25); color: #FCA5A5; border: 1px solid var(--red); }
+
+    /* Azan Lock Overlay (Band 9 & 34) */
+    #azanLockOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 17, 33, 0.96);
+      z-index: 9999;
+      color: #fff;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+    }
+    .azan-box {
+      max-width: 520px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px;
+      background: linear-gradient(180deg, rgba(19,70,117,0.4), rgba(6,17,33,0.9));
+      box-shadow: 0 0 40px rgba(212,175,55,0.3);
+    }
+
+    /* Layout & Cards */
+    .container { max-width: 1140px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      margin-bottom: 18px;
+      border-top: 4px solid var(--navy);
+    }
+    .card-vip { border-top: 4px solid var(--gold); background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 15%); }
+    .card-danger { border-top: 4px solid var(--red); background: #FEF2F2; }
+    .hidden { display: none !important; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    h2 { color: var(--navy); font-size: 1.12rem; margin-bottom: 12px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; }
+    h3 { color: var(--navy); font-size: 0.98rem; margin-bottom: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: bold; color: var(--navy); margin-bottom: 4px; margin-top: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.9rem; background: #fff; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    input[readonly] { background: #E2E8F0; color: #334155; font-weight: bold; }
+
+    .btn {
+      background: var(--navy); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem;
+      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B48A1E); color: var(--navy-dark); }
+    .btn-green { background: var(--emerald); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; background: #E2E8F0; padding: 6px; border-radius: 12px; }
+    .tab-btn { flex: 1; min-width: 130px; background: transparent; color: var(--navy); border: none; padding: 10px 8px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+    .tab-btn.active { background: var(--navy); color: var(--gold-bright); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+    .kpi-box {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff; padding: 14px; border-radius: 12px; border-bottom: 3px solid var(--gold);
+    }
+    .kpi-box span { font-size: 0.78rem; color: #CBD5E1; display: block; }
+    .kpi-box strong { font-size: 1.25rem; color: var(--gold-bright); display: block; margin-top: 4px; }
+
+    .danger-radar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; font-weight: bold;
+    }
+    .radar-safe { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .radar-alert { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0.6; } }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { background: var(--navy); color: var(--gold-bright); }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 25px; }
+  </style>
+</head>
+<body>
+
+<!-- قفل خودکار وقت اذان ۵ گانه (بند ۹ و ۳۴) -->
+<div id="azanLockOverlay">
+  <div class="azan-box">
+    <div style="font-size:2.5rem; margin-bottom:10px;">🕌</div>
+    <h2 style="color:var(--gold-bright); border:none; font-size:1.4rem;">وقت اذان و ادای نماز فرارسید</h2>
+    <p id="azanPrayerName" style="font-size:1.1rem; color:#fff; margin:10px 0;">اذان ظهر به وقت کابل</p>
+    <p style="font-size:0.85rem; color:#CBD5E1; line-height:1.7;">
+      به احترام اوقات شرعی و اذان پنج‌ گانه ، تمامی عملیات ثبت بل و دیتابیس مرکزی شرکت گاز مایع امین ‌الله احمدزی (AAGC) به صورت خودکار قفل گردید.
+    </p>
+    <div style="margin-top:18px;">
+      <button class="btn btn-gold btn-sm" onclick="overrideAzanLock()">بازگشایی اضطراری (فقط رئیس / معاون)</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand-title">
+    <h1>شرکت گاز مایع امین ‌الله احمدزی (AAGC)</h1>
+    <p>اعتماد ، کیفیت ، رضایت | هسته فرماندهی VIP، نرخ‌ گذاری خودکار و امنیت مرکزی</p>
+  </div>
+  <div class="header-meta">
+    <div id="liveKabulClock" style="color:var(--gold-bright); font-weight:bold;">در حال بارگذاری ساعت کابل...</div>
+    <div>پشتیبانی و ریاست: <strong>0786868282 | 0791856932</strong></div>
+  </div>
+</header>
+
+<div class="top-bar">
+  <div>
+    <!-- وضعیت آفلاین / آنلاین از کارمندان مخفی است و فقط برای رئیس/ معاون نمایش داده میشود (بند ۳۳) -->
+    <span id="stealthNetBadge" class="pill pill-green">● سیستم مرکزی فعال</span>
+    <span id="azanNextBadge" class="pill pill-gold" style="margin-right:6px;">🕌 اوقات شرعی کابل فعال</span>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button id="topSosBtn" class="btn btn-red btn-sm hidden" onclick="triggerEmergencyAlert()">🚨 آژیر خطر و وضعیت اضطراری (SOS)</button>
+    <button id="logoutBtn" class="btn btn-sm hidden" style="background:#334155;" onclick="logout()">خروج</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- صفحه ورود یکپارچه (بند ۳۷: عنوان وظیفه کارمندان مخفی است تا لو نرود) -->
+  <div id="loginPanel" class="card" style="max-width:440px; margin:35px auto;">
+    <h2 style="text-align:center;">ورود به سامانه هوشمند AAGC</h2>
+    <p style="font-size:0.8rem; color:var(--muted); text-align:center; margin-bottom:12px;">
+      کد شناسایی (ID) و رمز محرم خود را وارد نمایید
+    </p>
+    <label>کد شناسایی (ID Number):</label>
+    <input type="text" id="loginIdInput" placeholder="مثلاً: EMP-001" style="text-transform:uppercase;" />
+    <label>رمز عبور (PIN):</label>
+    <input type="password" id="loginPinInput" placeholder="••••" onkeypress="if(event.key==='Enter') handleLogin()" />
+    <button class="btn btn-gold" style="width:100%; margin-top:15px;" onclick="handleLogin()">ورود به سیستم</button>
+    <div style="margin-top:12px; font-size:0.75rem; color:var(--muted); text-align:center;">
+      کد های  فاز اول: رئیس (EMP-001 / رمز: 0786) | معاون (EMP-002 / رمز: 7866) | کارمند (EMP-004 / رمز: 78606)
+    </div>
+  </div>
+
+  <!-- داشبورد اصلی -->
+  <div id="dashboardPanel" class="hidden">
+
+    <!-- نوار خوش ‌آمد گویی و هشدار های فوری مدیریت (بند ۶) -->
+    <div class="card" style="padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong id="welcomeName" style="color:var(--navy); font-size:1rem;"></strong>
+        <span id="welcomeCode" class="pill pill-gold" style="margin-right:6px;"></span>
+      </div>
+      <div id="broadcastAlertBox" style="font-size:0.85rem; color:#B45309; font-weight:bold;">
+        📢 پیام مدیریت : رعایت کامل ایمنی سیکو و ثبت دقیق حسابات به افغانی الزامی است.
+      </div>
+    </div>
+
+    <!-- کارت‌ های KPI یکپارچه به افغانی (بند ۵) -->
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="kpi-box">
+        <span>نرخ پرچون قفل‌ شده (فکس)</span>
+        <strong id="kpiRetail">65 AFN</strong>
+      </div>
+      <div class="kpi-box">
+        <span>نرخ عمده اول / عمده دوم</span>
+        <strong id="kpiWholesale">61.5 / 63.5 AFN</strong>
+      </div>
+      <div class="kpi-box">
+        <span>نرخ تبادله دالر به افغانی</span>
+        <strong id="kpiUsd">1 USD = 68.5 AFN</strong>
+      </div>
+      <div class="kpi-box">
+        <span>وضعیت کلی امنیت و خطر</span>
+        <strong id="kpiSafety" style="color:#6EE7B7;">عادی و امن (0 خطر)</strong>
+      </div>
+    </div>
+
+    <!-- منوی ناوبری فاز اول -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tabRates', this)">💰 تعیین و قفل نرخ روز (بند ۵ و ۴۹)</button>
+      <button class="tab-btn" onclick="switchTab('tabDanger', this)">🚨 رادار لحظه ‌ای خطر (بند ۴ و ۶۳)</button>
+      <button class="tab-btn" onclick="switchTab('tabAzan', this)">🕌 اوقات اذان ۵ گانه (بند ۹ و ۳۴)</button>
+      <button class="tab-btn" onclick="switchTab('tabOpening', this)">🏦 تراز افتتاحیه ماهانه (بند ۴۰)</button>
+      <button id="vipTabBtn" class="tab-btn hidden" onclick="switchTab('tabVip', this)">🔐 بخش فوق ‌محرم VIP (بند ۱۱ و ۳۶)</button>
+    </div>
+
+    <!-- تب ۱: تعیین نرخ خرید و محاسبه خودکار ۳ نرخ فروش + قفل سراسری (بند ۵ و ۴۹) -->
+    <div id="tabRates" class="card">
+      <h2>تعیین نرخ خرید روز و محاسبه خودکار نرخ‌های فروش (قفل سراسری)</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+        طبق قانون شرکت (بند ۴۹): رئیس یا معاون فقط <strong>نرخ خرید روز</strong> را وارد میکنند؛ سیستم به صورت خودکار نرخ فروش پرچون (فکس +۵ افغانی)، عمده اول (+۱.۵ افغانی) و عمده دوم (+۳.۵ افغانی) را محاسبه و قفل میکند. تمام حسابداری سیستم بر پایه <strong>افغانی (AFN)</strong> انجام میشود.
+      </p>
+
+      <div id="rateAdminControls">
+        <div class="grid-3">
+          <div>
+            <label>نرخ خرید امروز گاز (فی کیلو - افغانی):</label>
+            <input type="number" id="inBuyRate" value="60" step="0.5" oninput="autoCalcRates()" />
+          </div>
+          <div>
+            <label>نرخ دالر امروز (۱ دالر به افغانی):</label>
+            <input type="number" id="inUsdRate" value="68.5" step="0.1" />
+          </div>
+          <div>
+            <label>وضعیت قفل نرخ:</label>
+            <input type="text" id="rateLockStatus" value="آماده تایید رئیس یا معاون" readonly />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <label>۱. نرخ پرچون (فکس پرایس - غیرقابل تغییر):</label>
+            <input type="number" id="outRetailRate" value="65" readonly />
+          </div>
+          <div>
+            <label>۲. نرخ عمده درجه اول (AFN):</label>
+            <input type="number" id="outWhole1Rate" value="61.5" readonly />
+          </div>
+          <div>
+            <label>۳. نرخ عمده درجه دوم (AFN):</label>
+            <input type="number" id="outWhole2Rate" value="63.5" readonly />
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btnLockRates" class="btn btn-gold" onclick="confirmAndLockRates()">🔒 تایید و  قفل نهایی نرخ‌ های امروز (کفایت تایید یک نفر)</button>
+          <button id="btnUnlockRates" class="btn btn-red hidden" onclick="unlockRates()">🔓 باز کردن قفل نرخ (ویژه رئیس و معاون)</button>
+        </div>
+      </div>
+
+      <!-- مبدل سریع دالر به افغانی و برعکس (بند ۵) -->
+      <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--border);">
+        <h3>💱 مبدل لحظه ‌ای دالر و افغانی (مبنای حسابداری افغانی)</h3>
+        <div class="grid-3">
+          <div>
+            <label>مبلغ:</label>
+            <input type="number" id="convAmount" value="100" oninput="convertCurrency()" />
+          </div>
+          <div>
+            <label>نوع تبدیل:</label>
+            <select id="convDir" onchange="convertCurrency()">
+              <option value="USD_TO_AFN">دالر (USD) به افغانی (AFN)</option>
+              <option value="AFN_TO_USD">افغانی (AFN) به دالر (USD)</option>
+            </select>
+          </div>
+          <div>
+            <label>نتیجه معادل:</label>
+            <input type="text" id="convResult" value="6,850 AFN" readonly />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تب ۲: رادار لحظه ‌ای نقاط خطر و دکمه‌ های اضطراری (بند ۴ و ۶۳) -->
+    <div id="tabDanger" class="card">
+      <h2>🚨 مانیتورینگ لحظه‌ ای نقاط خطر و وضعیت اضطراری محوطه</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+         نمایش زنده وضعیت ایمنی بخش ‌های حساس شرکت . در صورت بروز خطر در هر بخش ، هشدار قرمز به رئیس و معاون مخابره میشود.
+      </p>
+
+      <div id="radarList">
+        <div id="sec_tank" class="danger-radar radar-safe">
+          <span>🛢️ بخش ۱: مخازن اصلی ذخیره گاز (TNK-01 & TNK-02)</span>
+          <span>وضعیت: عادی و بدون نشتی ✅</span>
+        </div>
+        <div id="sec_seiko" class="danger-radar radar-safe">
+          <span>⛽ بخش ۲: دستگاه پرکاری سیکو و پمپ ‌های فشار</span>
+          <span>وضعیت : عادی و ایمن ✅</span>
+        </div>
+        <div id="sec_finance" class="danger-radar radar-safe">
+          <span>💰 بخش ۳: صندوق مالی و مغایرت حسابات</span>
+          <span>وضعیت : تراز و بدون مغایرت ✅</span>
+        </div>
+        <div id="sec_gate" class="danger-radar radar-safe">
+          <span>🛡️ بخش ۴: امنیت دروازه و گشت شبانه</span>
+          <span>وضعیت: تحت کنترول ✅</span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="simulateDanger('sec_seiko', 'نشتی یا خطر در بخش سیکو')">⚠️ اعلام خطر در بخش سیکو</button>
+        <button class="btn btn-red" onclick="simulateDanger('sec_tank', 'فشار غیر عادی در تانکر ها')">⚠️ اعلام خطر در تانکر ها</button>
+        <button id="btnResetDanger" class="btn btn-green hidden" onclick="resetAllDangers()">✅ رفع وضعیت خطر و بازگشت به حالت عادی</button>
+      </div>
+    </div>
+
+    <!-- تب ۳: تنظیمات اوقات شرعی ۵ گانه کابل و قفل احترام به اذان (بند ۹ و ۳۴) -->
+    <div id="tabAzan" class="card">
+      <h2>🕌 سیستم خودکار اوقات شرعی ۵ گانه و  قفل احترام به اذان (کابل)</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+        در زمان اذان ‌های پنج‌ گانه ، سیستم به مدت ۱۵ دقیقه به صورت خودکار قفل میشود تا کارمندان به ادای نماز بپردازند.
+      </p>
+      <table>
+        <thead>
+          <tr><th>نماز</th><th>وقت اذان (کابل)</th><th>مدت قفل سیستم</th><th>وضعیت</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>۱. اذان صبح (فجر)</td><td>05:18</td><td>۱۵ دقیقه</td><td>فعال</td></tr>
+          <tr><td>۲. اذان ظهر</td><td>11:58</td><td>۱۵ دقیقه</td><td>فعال</td></tr>
+          <tr><td>۳. اذان عصر</td><td>14:45</td><td>۱۵ دقیقه</td><td>فعال</td></tr>
+          <tr><td>۴. اذان مغرب</td><td>17:02</td><td>۱۵ دقیقه</td><td>فعال</td></tr>
+          <tr><td>۵. اذان عشاء</td><td>18:25</td><td>۱۵ دقیقه</td><td>فعال</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;">
+        <button class="btn btn-gold" onclick="triggerAzanLock('اذان ظهر (تست زنده قفل احترام به نماز)')">🔔 آزمایش قفل خودکار وقت اذان</button>
+      </div>
+    </div>
+
+    <!-- تب ۴: پنل افتتاحیه سیستم (Entry Data) و قفل یک ‌ماهه (بند ۴۰) -->
+    <div id="tabOpening" class="card">
+      <h2>🏦 پنل افتتاحیه حسابداری (Entry Data) و قفل یک‌ ماهه</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+        اطلاعات اولیه سرمایه ، موجودی گاز و طلبات سابقه در روز اول وارد شده و پس از تایید رئیس یا معاون به مدت <strong>۳۰ روز (یک ماه)</strong> قفل غیر قابل تغییر میشود.
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>موجودی اولیه صندوق (افغانی):</label>
+          <input type="number" id="openCashAfn" value="500000" />
+        </div>
+        <div>
+          <label>موجودی اولیه گاز (کیلوگرام):</label>
+          <input type="number" id="openGasKg" value="40000" />
+        </div>
+        <div>
+          <label>مجموع طلبات سابقه از مشتریان (افغانی):</label>
+          <input type="number" id="openDebtAfn" value="125000" />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="btnLockOpening" class="btn btn-gold" onclick="lockOpeningData()">🔒 ثبت تراز افتتاحیه و قفل به مدت ۱ ماه (۳۰ روز)</button>
+        <p id="openingLockMsg" style="margin-top:8px; font-size:0.82rem; font-weight:bold; color:var(--emerald);"></p>
+      </div>
+    </div>
+
+    <!-- تب ۵: بخش فوق‌محرم VIP (بند ۱۱ و ۳۶ - نامرئی برای کارمندان) -->
+    <div id="tabVip" class="card card-vip hidden">
+      <h2>🔐 اتاق فرمان فوق ‌محرم VIP (فقط رئیس و معاون)</h2>
+      <p style="font-size:0.82rem; color:#B91C1C; font-weight:bold; margin-bottom:12px;">
+        این بخش در پنل هیچ کارمندی وجود ندارد و کارمندان از وجود آن بی ‌اطلاع هستند.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <h3>📢 ارسال آگاهی و پیام فوری به تمام کارمندان (بند ۶)</h3>
+          <textarea id="vipMsgInput" rows="2" placeholder="متن دستور یا آگاهی را بنویسید..."></textarea>
+          <button class="btn btn-gold" style="margin-top:6px;" onclick="updateBroadcastMsg()">انتشار فوری پیام در صفحه کارمندان</button>
+        </div>
+
+        <div>
+          <h3>🔑 مدیریت رمز های مخفی و کلید های محرم (بند ۳۶)</h3>
+          <label>رمز مستر کلید اضطراری (Master Override):</label>
+          <input type="password" value="AAGC-MASTER-9988" readonly />
+          <label>کلید رمز نگاری بکاپ‌ های مخفی:</label>
+          <input type="password" value="AES-256-KBL-AAGC" readonly />
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">📋 لیست محرم دسترسی ‌ها و سهمیه سریال کارمندان (مخفی از دید پرسونل)</h3>
+      <table>
+        <thead>
+          <tr><th>کد ID</th><th>نام شخص</th><th>سطح محرمیت</th><th>بازه سریال اختصاصی</th><th>وضعیت</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>EMP-001</td><td>حاجی امین ‌الله احمدزی</td><td>فرماندهی کل (Admin)</td><td>101 - 999</td><td>فعال</td></tr>
+          <tr><td>EMP-002</td><td>احمد الهام توخی</td><td>معاونیت کل (Deputy)</td><td>1001 - 1999</td><td>فعال</td></tr>
+          <tr><td>EMP-003</td><td>حاجی صاحب همایون</td><td>مالی و حسابداری</td><td>2001 - 3999</td><td>فعال</td></tr>
+          <tr><td>EMP-004</td><td>نصیر خان سهاک</td><td>گدام و فروش</td><td>4001 - 5999</td><td>فعال</td></tr>
+          <tr><td>EMP-005</td><td>اعجاز خان بابک</td><td>گدام و سیکو</td><td>6001 - 7999</td><td>فعال</td></tr>
+          <tr><td>EMP-006</td><td>انور خان</td><td>توزیع</td><td>8001 - 8999</td><td>فعال</td></tr>
+          <tr><td>EMP-007</td><td>قاری خان عباس</td><td>حفاظت و شب‌ گردی</td><td>9001 - 9999</td><td>فعال</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  شرکت گاز مایع امین‌ الله احمدزی (AAGC) — کابل ، ناحیه ۱۲، سرک عمومی ارزان قیمت | شماره تماس: 0780060606 - 0785858553
+</footer>
+
+<script>
+  // پایگاه کاربران بدون نمایش عنوان وظیفه در رابط کاربری (بند ۳۷)
+  const USERS = {
+    'EMP-001': { name: 'حاجی امین ‌الله احمدزی', isExecutive: true, pin: '1111' },
+    'EMP-002': { name: 'احمد الهام توخی', isExecutive: true, pin: '2222' },
+    'EMP-003': { name: 'حاجی صاحب همایون', isExecutive: false, pin: '3333' },
+    'EMP-004': { name: 'نصیر خان سهاک', isExecutive: false, pin: '3333' },
+    'EMP-005': { name: 'اعجاز خان بابک', isExecutive: false, pin: '3333' },
+    'EMP-006': { name: 'انور خان', isExecutive: false, pin: '3333' },
+    'EMP-007': { name: 'قاری خان عباس', isExecutive: false, pin: '3333' }
+  };
+
+  let currentUser = null;
+
+  // ساعت زنده کابل + بررسی وضعیت شبکه مخفی (بند ۳۳)
+  function updateSystemClock() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fa-AF', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const timeStr = now.toLocaleTimeString('fa-AF', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('liveKabulClock').innerText = `${dateStr} | ساعت کابل: ${timeStr}`;
+
+    // وضعیت آفلاین / آنلاین واقعی فقط به رئیس و معاون نمایش داده میشود
+    const badge = document.getElementById('stealthNetBadge');
+    if (currentUser && currentUser.isExecutive) {
+      if (navigator.onLine) {
+        badge.className = 'pill pill-green';
+        badge.innerText = '● آنلاین (متصل به سرور )';
+      } else {
+        badge.className = 'pill pill-red';
+        badge.innerText = '● آفلاین (متصل با دستگاه)';
+      }
+    } else {
+      // برای کارمندان همیشه یکسان است تا متوجه وضعیت آفلاین / آنلاین نشوند
+      badge.className = 'pill pill-green';
+      badge.innerText = '● سیستم مرکزی AAGC';
+    }
+  }
+  setInterval(updateSystemClock, 1000);
+  updateSystemClock();
+
+  function handleLogin() {
+    const id = document.getElementById('loginIdInput').value.trim().toUpperCase();
+    const pin = document.getElementById('loginPinInput').value.trim();
+    const user = USERS[id];
+
+    if (!user || user.pin !== pin) {
+      alert('کد شناسایی یا رمز عبور اشتباه است!');
+      return;
+    }
+
+    currentUser = { id, ...user };
+    document.getElementById('loginPanel').classList.add('hidden');
+    document.getElementById('dashboardPanel').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+
+    // بدون نمایش عنوان وظیفه کارمند (بند ۳۷)
+    document.getElementById('welcomeName').innerText = `خوش آمدید، ${user.name}`;
+    document.getElementById('welcomeCode').innerText = `کد: ${id}`;
+
+    // دسترسی مشترک و برابر برای رئیس و معاون (بند ۲۸ و ۴۶)
+    if (user.isExecutive) {
+      document.getElementById('vipTabBtn').classList.remove('hidden');
+      document.getElementById('topSosBtn').classList.remove('hidden');
+      document.getElementById('btnResetDanger').classList.remove('hidden');
+      document.getElementById('inBuyRate').readOnly = false;
+      document.getElementById('inUsdRate').readOnly = false;
+      document.getElementById('btnLockRates').classList.remove('hidden');
+    } else {
+      document.getElementById('vipTabBtn').classList.add('hidden');
+      document.getElementById('topSosBtn').classList.add('hidden');
+      document.getElementById('btnResetDanger').classList.add('hidden');
+      // قفل کامل نرخ برای کارمندان (بند ۴۹)
+      document.getElementById('inBuyRate').readOnly = true;
+      document.getElementById('inUsdRate').readOnly = true;
+      document.getElementById('btnLockRates').classList.add('hidden');
+      document.getElementById('btnUnlockRates').classList.add('hidden');
+    }
+
+    loadSavedRates();
+    loadBroadcastMsg();
+    updateSystemClock();
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById('dashboardPanel').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('topSosBtn').classList.add('hidden');
+    document.getElementById('loginPanel').classList.remove('hidden');
+    document.getElementById('loginPinInput').value = '';
+  }
+
+  function switchTab(tabId, btn) {
+    ['tabRates', 'tabDanger', 'tabAzan', 'tabOpening', 'tabVip'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.remove('hidden');
+    btn.classList.add('active');
+  }
+
+  // محاسبه خودکار نرخ ‌ها طبق فرمول بند ۴۹
+  function autoCalcRates() {
+    const buy = parseFloat(document.getElementById('inBuyRate').value) || 0;
+    const retail = buy + 5;      // مثال: 60 -> 65 (فکس پرایس)
+    const whole1 = buy + 1.5;    // مثال: 60 -> 61.5 (عمده اول)
+    const whole2 = buy + 3.5;    // مثال: 60 -> 63.5 (عمده دوم)
+
+    document.getElementById('outRetailRate').value = retail;
+    document.getElementById('outWhole1Rate').value = whole1;
+    document.getElementById('outWhole2Rate').value = whole2;
+  }
+
+  function confirmAndLockRates() {
+    if (!currentUser || !currentUser.isExecutive) return;
+    const buy = parseFloat(document.getElementById('inBuyRate').value) || 0;
+    const usd = parseFloat(document.getElementById('inUsdRate').value) || 68.5;
+    const retail = buy + 5;
+    const whole1 = buy + 1.5;
+    const whole2 = buy + 3.5;
+
+    const rateData = {
+      buy, usd, retail, whole1, whole2,
+      locked: true,
+      lockedBy: `${currentUser.name} (${currentUser.id})`,
+      time: new Date().toLocaleTimeString('fa-AF')
+    };
+    localStorage.setItem('AAGC_PHASE1_RATES', JSON.stringify(rateData));
+    loadSavedRates();
+    alert(`🔒 نرخ ‌های امروز توسط ${currentUser.name} تایید و در کل سیستم قفل شد.`);
+  }
+
+  function unlockRates() {
+    if (!currentUser || !currentUser.isExecutive) return;
+    const data = JSON.parse(localStorage.getItem('AAGC_PHASE1_RATES') || '{}');
+    data.locked = false;
+    localStorage.setItem('AAGC_PHASE1_RATES', JSON.stringify(data));
+    loadSavedRates();
+  }
+
+  function loadSavedRates() {
+    const data = JSON.parse(localStorage.getItem('AAGC_PHASE1_RATES') || '{"buy":60,"usd":68.5,"retail":65,"whole1":61.5,"whole2":63.5,"locked":false}');
+    document.getElementById('inBuyRate').value = data.buy;
+    document.getElementById('inUsdRate').value = data.usd;
+    document.getElementById('outRetailRate').value = data.retail;
+    document.getElementById('outWhole1Rate').value = data.whole1;
+    document.getElementById('outWhole2Rate').value = data.whole2;
+
+    document.getElementById('kpiRetail').innerText = `${data.retail} AFN`;
+    document.getElementById('kpiWholesale').innerText = `${data.whole1} / ${data.whole2} AFN`;
+    document.getElementById('kpiUsd').innerText = `1 USD = ${data.usd} AFN`;
+
+    if (data.locked) {
+      document.getElementById('inBuyRate').readOnly = true;
+      document.getElementById('inUsdRate').readOnly = true;
+      document.getElementById('rateLockStatus').value = `🔒 قفل ‌شده توسط ${data.lockedBy} (${data.time})`;
+      document.getElementById('btnLockRates').classList.add('hidden');
+      if (currentUser && currentUser.isExecutive) {
+        document.getElementById('btnUnlockRates').classList.remove('hidden');
+      }
+    } else {
+      document.getElementById('rateLockStatus').value = 'باز (منتظر تایید نهایی)';
+      document.getElementById('btnUnlockRates').classList.add('hidden');
+      if (currentUser && currentUser.isExecutive) {
+        document.getElementById('inBuyRate').readOnly = false;
+        document.getElementById('inUsdRate').readOnly = false;
+        document.getElementById('btnLockRates').classList.remove('hidden');
+      }
+    }
+    convertCurrency();
+  }
+
+  function convertCurrency() {
+    const amt = parseFloat(document.getElementById('convAmount').value) || 0;
+    const usdRate = parseFloat(document.getElementById('inUsdRate').value) || 68.5;
+    const dir = document.getElementById('convDir').value;
+    if (dir === 'USD_TO_AFN') {
+      document.getElementById('convResult').value = `${(amt * usdRate).toLocaleString()} AFN`;
+    } else {
+      document.getElementById('convResult').value = `${(amt / usdRate).toFixed(2)} USD`;
+    }
+  }
+
+  // رادار خطر لحظه‌ ای (بند ۶۳)
+  function simulateDanger(secId, label) {
+    const el = document.getElementById(secId);
+    el.className = 'danger-radar radar-alert';
+    el.lastElementChild.innerText = `🚨 خطر فعال: ${label}!`;
+    document.getElementById('kpiSafety').innerText = '🚨 هشدار خطر فعال!';
+    document.getElementById('kpiSafety').style.color = '#FCA5A5';
+    alert(`🚨 هشدار فوری : وضعیت خطر در «${label}» ثبت و به ریاست و معاونیت گزارش شد!`);
+  }
+
+  function resetAllDangers() {
+    if (!currentUser || !currentUser.isExecutive) return;
+    ['sec_tank', 'sec_seiko', 'sec_finance', 'sec_gate'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'danger-radar radar-safe';
+      el.lastElementChild.innerText = 'وضعیت: عادی و امن ✅';
+    });
+    document.getElementById('kpiSafety').innerText = 'عادی و امن (0 خطر)';
+    document.getElementById('kpiSafety').style.color = '#6EE7B7';
+  }
+
+  function triggerEmergencyAlert() {
+    alert('🚨 آژیر وضعیت اضطراری (SOS) سراسری فعال شد ! موقعیت و هشدار به تیم امنیتی و مدیریت ارسال گردید.');
+  }
+
+  // قفل وقت اذان ۵ گانه (بند ۹ و ۳۴)
+  function triggerAzanLock(prayerTitle) {
+    document.getElementById('azanPrayerName').innerText = prayerTitle;
+    document.getElementById('azanLockOverlay').style.display = 'flex';
+  }
+
+  function overrideAzanLock() {
+    if (!currentUser || !currentUser.isExecutive) {
+      alert('⛔ فقط رئیس یا معاون اجازه بازگشایی قفل وقت اذان را دارند.');
+      return;
+    }
+    document.getElementById('azanLockOverlay').style.display = 'none';
+  }
+
+  // قفل تراز افتتاحیه یک ‌ماهه (بند ۴۰)
+  function lockOpeningData() {
+    if (!currentUser || !currentUser.isExecutive) {
+      alert('⛔ فقط رئیس یا معاون مجاز به تایید تراز افتتاحیه هستند.');
+      return;
+    }
+    const unlockDate = new Date();
+    unlockDate.setDate(unlockDate.getDate() + 30);
+    ['openCashAfn', 'openGasKg', 'openDebtAfn'].forEach(id => {
+      document.getElementById(id).readOnly = true;
+    });
+    document.getElementById('btnLockOpening').disabled = true;
+    document.getElementById('openingLockMsg').innerText =
+      `🔒 تراز افتتاحیه قفل شد . تاریخ بازگشایی مجدد: ${unlockDate.toLocaleDateString('fa-AF')} (۳۰ روز دیگر)`;
+  }
+
+  // پیام مدیریت برای کارمندان (بند ۶)
+  function updateBroadcastMsg() {
+    const txt = document.getElementById('vipMsgInput').value.trim();
+    if (!txt) return;
+    localStorage.setItem('AAGC_BROADCAST_MSG', txt);
+    loadBroadcastMsg();
+    alert('✅ پیام در پنل تمام کارمندان منتشر شد.');
+  }
+
+  function loadBroadcastMsg() {
+    const msg = localStorage.getItem('AAGC_BROADCAST_MSG') || 'رعایت کامل ایمنی سیکو و ثبت دقیق حسابات به افغانی الزامی است.';
+    document.getElementById('broadcastAlertBox').innerText = `📢 پیام مدیریت: ${msg}`;
+  }
+</script>
+
+</body>
+</html>

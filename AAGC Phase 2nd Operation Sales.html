@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAGC PHASE 2 | عملیات فروش ، قرض ، تصفیه مالی و دریوران بیرونی</title>
+  <style>
+    :root {
+      --navy-dark: #061121;
+      --navy: #0B2545;
+      --blue: #134675;
+      --gold: #D4AF37;
+      --gold-bright: #F3D06B;
+      --emerald: #10B981;
+      --red: #DC2626;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy), var(--blue));
+      color: #fff; padding: 16px 20px; border-bottom: 4px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { font-size: 1.2rem; color: var(--gold-bright); }
+    header p { font-size: 0.8rem; color: #CBD5E1; }
+
+    .top-strip {
+      background: #0F172A; color: #E2E8F0; padding: 8px 18px; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .pill { padding: 3px 10px; border-radius: 20px; font-weight: bold; font-size: 0.74rem; }
+    .pill-gold { background: rgba(212,175,55,0.2); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .pill-green { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid var(--emerald); }
+    .pill-red { background: rgba(220,38,38,0.25); color: #FCA5A5; border: 1px solid var(--red); }
+
+    .container { max-width: 1150px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 18px; border-top: 4px solid var(--navy);
+    }
+    .card-gold { border-top: 4px solid var(--gold); background: #FFFDF7; }
+    .hidden { display: none !important; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+
+    h2 { color: var(--navy); font-size: 1.08rem; margin-bottom: 12px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; }
+    h3 { color: var(--navy); font-size: 0.96rem; margin-bottom: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: bold; color: var(--navy); margin-bottom: 4px; margin-top: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.88rem; background: #fff; outline: none;
+    }
+    input[readonly] { background: #E2E8F0; color: #334155; font-weight: bold; }
+
+    .btn {
+      background: var(--navy); color: #fff; border: none; padding: 10px 15px;
+      border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;
+      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B48A1E); color: var(--navy-dark); }
+    .btn-green { background: var(--emerald); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-cyan { background: #0284C7; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; background: #E2E8F0; padding: 6px; border-radius: 12px; }
+    .tab-btn { flex: 1; min-width: 125px; background: transparent; color: var(--navy); border: none; padding: 9px 8px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.78rem; }
+    .tab-btn.active { background: var(--navy); color: var(--gold-bright); }
+
+    .sig-box { border: 2px dashed var(--navy); border-radius: 10px; background: #F8FAFC; padding: 8px; text-align: center; }
+    canvas { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; width: 100%; height: 115px; touch-action: none; cursor: crosshair; }
+
+    .debt-alert-box {
+      background: #FEF2F2; border: 2px solid var(--red); border-radius: 10px; padding: 14px; margin: 12px 0;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { background: var(--navy); color: var(--gold-bright); }
+
+    /* Print Templates (80mm Thermal & Luxury A4 with Thumb/Fingerprint) */
+    .luxury-a4 {
+      border: 3px double var(--navy); padding: 24px; background: #fff; border-radius: 6px;
+      position: relative;
+    }
+    .luxury-a4-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff; padding: 16px; border-bottom: 4px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .thumb-frame {
+      width: 110px; height: 110px; border: 2px dashed var(--gold); border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFDF7; font-size: 10px; color: var(--navy); text-align: center; padding: 4px;
+    }
+    .thermal-80 {
+      width: 78mm; margin: 0 auto; border: 1px dashed #000; padding: 10px; font-size: 11px; background: #fff;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; left: 0; top: 0; width: 100%; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>شرکت گاز مایع امین‌الله احمدزی (AAGC) — فاز ۲ : عملیات فروش ، مالی و ناوگان</h1>
+    <p>اعتماد ، کیفیت ، رضایت | صدور ۳ نوع بل ، قرض ۱ ماهه با شصت دو طرفه ، تصفیه مالی و دریوران بیرونی</p>
+  </div>
+  <div style="text-align:left; font-size:0.8rem;">
+    <div id="liveClock" style="color:var(--gold-bright); font-weight:bold;">--</div>
+    <div>تماس: <strong>0786868282 | 0791856932</strong></div>
+  </div>
+</header>
+
+<div class="top-strip">
+  <div>
+    <span class="pill pill-green">● سیستم حسابداری پایه افغانی (AFN)</span>
+    <span id="topTankInfo" class="pill pill-gold" style="margin-right:6px;">⛽ موجودی تانک: 40,000 KG</span>
+  </div>
+  <div>
+    <button id="logoutBtn" class="btn btn-red btn-sm hidden" onclick="logout()">خروج</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ورود با کد شناسایی و رمز اختصاصی کارمند (بند ۳۷ و ۳۸) -->
+  <div id="loginBox" class="card" style="max-width:440px; margin:30px auto;">
+    <h2 style="text-align:center;">ورود به بخش عملیات و فروش AAGC</h2>
+    <p style="font-size:0.8rem; color:var(--muted); text-align:center; margin-bottom:10px;">
+      هر کارمند دارای کد سریال و حد مجاز اختصاصی است تا حسابات ادغام نشود.
+    </p>
+    <label>کد شناسایی (ID):</label>
+    <input type="text" id="inUserId" placeholder="مثلاً: EMP-004 یا EMP-003" style="text-transform:uppercase;" />
+    <label>رمز اختصاصی حساب (PIN):</label>
+    <input type="password" id="inUserPin" placeholder="••••" onkeypress="if(event.key==='Enter') login()" />
+    <button class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="login()">ورود به سیستم</button>
+    <div style="margin-top:10px; font-size:0.74rem; color:var(--muted); text-align:center;">
+      رئیس (EMP-001 / 1111) | مدیر مالی (EMP-003 / 3333) | گدام / سیکو (EMP-004 / 4444)
+    </div>
+  </div>
+
+  <!-- پنل اصلی فاز ۲ -->
+  <div id="appPanel" class="hidden">
+
+    <div class="card" style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <strong id="lblUser" style="color:var(--navy);"></strong>
+        <span id="lblSerialPool" class="pill pill-gold" style="margin-right:6px;"></span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--navy); font-weight:bold;">
+        نرخ مصوب امروز: پرچون <span id="rRetail">65</span> | عمده۱ <span id="rW1">61.5</span> | عمده۲ <span id="rW2">63.5</span> AFN
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tSales', this)">🧾 صدور ۳ نوع بل + قرض ۱ ماهه (بند ۲۴ و ۶۰)</button>
+      <button class="tab-btn" onclick="openTab('tSettle', this)">🤝 تصفیه روزانه سیکو و مالی (بند ۳۹)</button>
+      <button class="tab-btn" onclick="openTab('tDebts', this)">📒 دفتر قرض‌ها (شرکت و مردم - بند ۳۰ و ۳۱)</button>
+      <button class="tab-btn" onclick="openTab('tTanker', this)">🚛 ورود تانکر هینو / مازدا (بند ۳ و ۲۲)</button>
+      <button class="tab-btn" onclick="openTab('tDrivers', this)">🚕 دریوران بیرونی و تحفه (بند ۴۷)</button>
+      <button class="tab-btn" onclick="openTab('tQR', this)">🔳 تولید QR Code شرکت (بند ۲۵)</button>
+    </div>
+
+    <!-- تب ۱: صدور ۳ نوع بل (80mm و A4 لوکس) + قانون قرض با شصت دو طرفه (بند ۲۴، ۲۶، ۲۹، ۶۰) -->
+    <div id="tSales" class="card">
+      <h2>صدور بل فروش غیر قابل ویرایش (قفل سریال و ساعت خودکار)</h2>
+      <div class="grid-3">
+        <div>
+          <label>شماره مسلسل بل (خودکار و غیر قابل تغییر):</label>
+          <input type="text" id="sSerial" readonly />
+        </div>
+        <div>
+          <label>تاریخ و ساعت ثبت (قفل سیستمی):</label>
+          <input type="text" id="sDateTime" readonly />
+        </div>
+        <div>
+          <label>نوع مشتری (تعیین قالب بل):</label>
+          <select id="sCustType" onchange="onCustTypeChange()">
+            <option value="DAILY">۱. مشتری روز مره / عام (چاپ 80mm - بدون مجوز قرض)</option>
+            <option value="CONTRACT">۲. مشتری قرار دادی (چاپ A4 لوکس + شصت و اثر انگشت)</option>
+            <option value="WHOLESALE">۳. مشتری عمده (چاپ A4 لوکس + شصت و اثر انگشت)</option>
+          </select>
+        </div>
+        <div>
+          <label>اسم مشتری / شرکت:</label>
+          <input type="text" id="sCustName" placeholder="اسم مشتری را وارد کنید" />
+        </div>
+        <div>
+          <label>وزن خالص گاز (کیلوگرام):</label>
+          <input type="number" id="sWeight" value="10" oninput="calcSale()" />
+        </div>
+        <div>
+          <label>نرخ مصوب فی کیلو (افغانی - قفل‌ شده):</label>
+          <input type="number" id="sRate" value="65" readonly />
+        </div>
+        <div>
+          <label>مبلغ کل (افغانی):</label>
+          <input type="text" id="sTotal" value="650" readonly />
+        </div>
+        <div>
+          <label>مبلغ نقد پرداختی (AFN):</label>
+          <input type="number" id="sPaid" value="650" oninput="calcSale()" />
+        </div>
+        <div>
+          <label>باقیمانده / قرض (AFN):</label>
+          <input type="text" id="sRemain" value="0" readonly style="color:var(--red);" />
+        </div>
+      </div>
+
+      <!-- بخش ویژه قرض (بند ۶۰: اگر حتی ۱ افغانی قرض باشد فعال میشود و شصت دو طرفه میگیرد) -->
+      <div id="creditSection" class="debt-alert-box hidden">
+        <h3 style="color:var(--red);">⚠️ اخطار سیستمی قرضداری (قانون مهلت ۱ ماهه - بند ۶۰)</h3>
+        <p style="font-size:0.8rem; color:#7F1D1D; margin-bottom:8px;">
+          طبق مقررات شرکت: قرض به مردم عام اکیداً ممنوع است و فقط به مشتریان ثبت‌شده با <strong>مهلت حداکثر ۳۰ روز (۱ ماه)</strong> داده می‌شود. در صورت عدم وصول در موعد مقرر، مبلغ قرض از معاش کارمند صادرکننده کسر می‌گردد. تایید و شصت هر دو طرف الزامی است:
+        </p>
+        <div class="grid-3">
+          <div>
+            <label>تاریخ سررسید باز پرداخت (حداکثر ۱ ماه):</label>
+            <input type="date" id="sDueDate" />
+          </div>
+          <div>
+            <label>ضمانت یا شماره تماس مشتری قرضدار:</label>
+            <input type="text" id="sDebtPhone" placeholder="078XXXXXXX" />
+          </div>
+          <div>
+            <label>تعهد کارمند صادر کننده:</label>
+            <input type="text" value="مسئولیت وصول ظرف ۳۰ روز بر عهده من است" readonly />
+          </div>
+        </div>
+      </div>
+
+      <!-- امضا و شصت دیجیتال دو طرفه (بند ۲۴ و ۶۰) -->
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="sig-box">
+          <label>✍️ امضا و اثر انگشت (شصت) دیجیتال مشتری (طرف دوم):</label>
+          <canvas id="canvasCust" width="320" height="115"></canvas>
+          <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="clearSig('canvasCust')">پاک کردن</button>
+        </div>
+        <div class="sig-box">
+          <label>✍️ امضا و تایید کارمند صادر کننده (طرف اول):</label>
+          <canvas id="canvasEmp" width="320" height="115"></canvas>
+          <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="clearSig('canvasEmp')">پاک کردن</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-green" onclick="finalizeBill()">🔒 ثبت قطعی بل (غیرقابل ویرایش)</button>
+        <button class="btn btn-gold" onclick="printBill('A4')">🖨️ چاپ بل لوکس A4 (مخصوص قرار دادی)</button>
+        <button class="btn btn-cyan" onclick="printBill('80MM')">🧾 چاپ بل 80mm (مخصوص روز مره)</button>
+      </div>
+    </div>
+
+    <!-- تب ۲: خط تصفیه و اقرار روزانه بین گدام / سیکو و مدیر مالی (بند ۳۹) -->
+    <div id="tSettle" class="card card-gold hidden">
+      <h2>🤝 خط تصفیه و اقرار دو طرفه روزانه (گدام / سیکو ⇄ مدیر مالی) — بند ۳۹</h2>
+      <p style="font-size:0.82rem; color:#78350F; margin-bottom:12px;">
+        برای جلوگیری از برهم خوردن سیستم مالی: کارمند گدام/سیکو باید مقدار گاز فروخته‌شده و پول نقد حاصل از آن را اقرار و امضا کند، و مدیر مالی (EMP-003) تحویل گرفتن فیزیکی پول نقد را امضا و تایید نماید. پس از این مرحله، مسئولیت پول به عهده مدیر مالی است.
+      </p>
+
+      <div class="grid-3">
+        <div>
+          <label>مجموع فروش نقدی ثبت ‌شده امروز (AFN):</label>
+          <input type="text" id="settleCashTotal" readonly />
+        </div>
+        <div>
+          <label>مجموع فروش قرضی امروز (AFN):</label>
+          <input type="text" id="settleDebtTotal" readonly />
+        </div>
+        <div>
+          <label>مبلغ پول نقد فزیکی تحویل داده‌ شده (AFN):</label>
+          <input type="number" id="settleHandoverAmt" placeholder="مبلغ نقدی تحویلی به مدیر مالی" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="sig-box">
+          <label>۱. تایید و امضای تحویل دهنده (بخش گدام / سیکو):</label>
+          <canvas id="canvasSeiko" width="320" height="110"></canvas>
+          <button type="button" class="btn btn-sm" onclick="clearSig('canvasSeiko')">حذف کردن</button>
+        </div>
+        <div class="sig-box">
+          <label>۲. تایید و امضای تحویل گیرنده پول نقد (مدیر مالی):</label>
+          <canvas id="canvasFinance" width="320" height="110"></canvas>
+          <button type="button" class="btn btn-sm" onclick="clearSig('canvasFinance')">حذف کردن</button>
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%; margin-top:12px;" onclick="submitDailySettlement()">
+        ✅ ثبت و قفل اقرار نامه تصفیه روزانه بین گدام و مدیریت مالی
+      </button>
+
+      <table id="settleTable">
+        <thead>
+          <tr><th>تاریخ</th><th>مبلغ نقد تحویلی</th><th>تحویل دهنده (گدام)</th><th>تحویل‌ گیرنده (مالی)</th><th>وضعیت</th></tr>
+        </thead>
+        <tbody id="settleBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۳: کنترول قرض شرکت بالای مشتری و قرض مردم بالای شرکت (بند ۳۰ و ۳۱) -->
+    <div id="tDebts" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <h2>📕 ۱. قرض شرکت بالای مشتریان (طلبات ما - بند ۳۰)</h2>
+          <p style="font-size:0.78rem; color:var(--muted);">مشتریانی که از شرکت گاز قرض برده‌ اند (با کنترل مهلت ۱ ماهه):</p>
+          <table>
+            <thead><tr><th>مشتری</th><th>مبلغ قرض (AFN)</th><th>سررسید ۱ ماهه</th><th>مسئول وصول</th></tr></thead>
+            <tbody id="custDebtBody"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>📘 ۲. قرض مردم / مشتریان بالای شرکت (بدهی ما - بند ۳۱)</h2>
+          <p style="font-size:0.78rem; color:var(--muted);">پیش‌پرداخت مشتریان یا طلب تأمین‌ کننده گان گاز از شرکت:</p>
+          <div class="grid-2">
+            <input type="text" id="compDebtName" placeholder="نام شخص / شرکت طلبکار" />
+            <input type="number" id="compDebtAmt" placeholder="مبلغ به افغانی" />
+          </div>
+          <input type="text" id="compDebtNote" placeholder="بابت (مثلاً: پیش ‌پرداخت خرید گاز یا تانکر)" style="margin-top:6px;" />
+          <button class="btn btn-red btn-sm" style="margin-top:6px;" onclick="addCompanyDebt()">ثبت قرض بالای شرکت</button>
+          <table>
+            <thead><tr><th>نام طلب کار</th><th>مبلغ (AFN)</th><th>توضیحات</th><th>تاریخ</th></tr></thead>
+            <tbody id="compDebtBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- تب ۴: بار و تخلیه تانکر ، موتر مازدا و هینو (بند ۳ و ۲۲) -->
+    <div id="tTanker" class="card hidden">
+      <h2>🚛 ثبت ورود گاز و تخلیه تانکر / موتر هینو و مازدا (بند ۳ و ۲۲)</h2>
+      <div class="grid-3">
+        <div>
+          <label>نوع واسطه نقلیه:</label>
+          <select id="vType">
+            <option value="تانکر بزرگ (40 تن)">تانکر بزرگ وارداتی</option>
+            <option value="موتر هینو (Hino)">موتر هینو (Hino)</option>
+            <option value="موتر مازدا (Mazda)">موتر مازدا (Mazda)</option>
+          </select>
+        </div>
+        <div>
+          <label>شماره پلیت و اسم راننده:</label>
+          <input type="text" id="vPlate" placeholder="مثلاً: KBL-7854 | حاجی گل‌ احمد" />
+        </div>
+        <div>
+          <label>مبدأ / شرکت فروشنده گاز:</label>
+          <input type="text" id="vSupplier" placeholder="مثلاً: بندر حیرتان" />
+        </div>
+        <div>
+          <label>وزن اول (با بار - کیلو گرام):</label>
+          <input type="number" id="vWeight1" placeholder="مثلاً: 18500" oninput="calcNetTanker()" />
+        </div>
+        <div>
+          <label>وزن دوم (خالی - کیلو گرام):</label>
+          <input type="number" id="vWeight2" placeholder="مثلاً: 8500" oninput="calcNetTanker()" />
+        </div>
+        <div>
+          <label>وزن خالص گاز تخلیه‌ شده (KG):</label>
+          <input type="number" id="vNetKg" value="10000" readonly />
+        </div>
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px;" onclick="saveTankerUnload()">✅ ثبت تخلیه گاز و افزودن به مخازن شرکت</button>
+
+      <table>
+        <thead><tr><th>شماره سند</th><th>نوع موتر</th><th>پلیت و راننده</th><th>وزن خالص (KG)</th><th>تاریخ و ساعت</th></tr></thead>
+        <tbody id="tankerLogBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۵: ثبت دریوران بیرونی و پاداش نقدی یا گاز تخیفیف (بند ۴۷) -->
+    <div id="tDrivers" class="card hidden">
+      <h2>🚕 سیستم دریوران بیرونی (مشتریان جذب‌ کننده بازار و پاداش تحفه - بند ۴۷)</h2>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        دریوران بیرونی کارمند شرکت نیستند بلکه مشتریانی هستند که مردم عام را برای خرید گاز به شرکت میآورند. در ازای رسیدن به سقف تعیین‌ شده توسط رئیس/معاون ، پول نقد یا گاز تحفه دریافت کرده و با حضور خود شان شصت میگذارند.
+      </p>
+      <div class="grid-4">
+        <div>
+          <label>اسم دریور بیرونی و شماره شناسایی موتر:</label>
+          <input type="text" id="extDrvName" placeholder="مثلاً: صمیم (کرولا 4521)" />
+        </div>
+        <div>
+          <label>مقدار گاز خریداری‌ شده امروز (KG):</label>
+          <input type="number" id="extDrvKg" value="250" />
+        </div>
+        <div>
+          <label>نوع پاداش مصوب (تحفه):</label>
+          <select id="extDrvGiftType">
+            <option value="گاز تحفه (کیلوگرام)">گاز تحفه (رایگان)</option>
+            <option value="پول نقد (افغانی)">پول نقد (AFN)</option>
+          </select>
+        </div>
+        <div>
+          <label>مقدار تحفه / جایزه:</label>
+          <input type="text" id="extDrvGiftVal" placeholder="مثلاً: 10 کیلو گاز یا 500 AFN" />
+        </div>
+      </div>
+
+      <div class="sig-box" style="margin-top:10px;">
+        <label>👆 شصت و تایید حضوری دریور بیرونی هنگام دریافت تحفه یا ثبت سهمیه:</label>
+        <canvas id="canvasExtDrv" width="320" height="105"></canvas>
+        <button type="button" class="btn btn-sm" onclick="clearSig('canvasExtDrv')">حذف کردن</button>
+      </div>
+
+      <button class="btn btn-green" style="margin-top:10px;" onclick="registerExternalDriver()">✅ ثبت حضور دریور ، صدور QR و تایید شصت</button>
+
+      <table>
+        <thead><tr><th>کد QR دریور</th><th>اسم دریور</th><th>مجموع گاز (KG)</th><th>تحفه / پاداش</th><th>تایید حضوری</th></tr></thead>
+        <tbody id="extDrvBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۶: تولید QR Code اختصاصی شرکت با دسته ‌بندی بخش‌ ها (بند ۲۵) -->
+    <div id="tQR" class="card hidden">
+      <h2>🔳 تولید QR Code رسمی شرکت AAGC به تفکیک بخش‌ ها (بند ۲۵)</h2>
+      <div class="grid-3">
+        <div>
+          <label>انتخاب بخش / کتگوری:</label>
+          <select id="qrCategory">
+            <option value="CYLINDER">بخش بالون‌ های گاز (Cylinders)</option>
+            <option value="CONTRACT_CUST">بخش مشتریان قرار دادی</option>
+            <option value="EXT_DRIVER">بخش کارت سهمیه دریوران بیرونی</option>
+            <option value="TANKER_GATE">بخش تانکر ها و دروازه ورودی</option>
+            <option value="BILL_VERIFY">بخش تایید اصالت بل ‌ها</option>
+          </select>
+        </div>
+        <div>
+          <label>کد یا نام آیتم:</label>
+          <input type="text" id="qrItemCode" placeholder="مثلاً: CYL-45KG-009 یا CUS-001" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-gold" style="width:100%;" onclick="generateCompanyQR()">تولید QR Code رسمی شرکت</button>
+        </div>
+      </div>
+      <div id="qrOutputBox" style="margin-top:16px; text-align:center; padding:16px; border:2px dashed var(--navy); border-radius:10px; display:none;">
+        <h3 id="qrLabelTitle" style="color:var(--navy);"></h3>
+        <img id="qrImage" alt="AAGC QR Code" style="margin:10px auto; border:4px solid var(--gold); padding:6px; background:#fff;" />
+        <p style="font-size:0.78rem; color:var(--muted);">شرکت گاز مایع امین ‌الله احمدزی (AAGC) — دارای کد رهگیری اختصاصی</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ناحیه چاپ مخفی (80mm و A4 مدرن) -->
+<div id="printArea" class="hidden"></div>
+
+<script>
+  // تعریف کارمندان و بازه سریال قفل‌ شده برای جلوگیری از ادغام حسابات (بند ۳۷ و ۳۸)
+  const EMPLOYEES = {
+    'EMP-001': { name: 'حاجی امین ‌الله احمدزی', pin: '0786', poolStart: 101, poolEnd: 999 },
+    'EMP-002': { name: 'احمد الهام توخی', pin: '7866', poolStart: 1001, poolEnd: 1999 },
+    'EMP-003': { name: 'حاجی صاحب همایون', pin: '078606', poolStart: 2001, poolEnd: 3999 },
+    'EMP-004': { name: 'نصیر خان سهاک', pin: '07866', poolStart: 4001, poolEnd: 5999 },
+    'EMP-005': { name: 'اعجاز خان بابک', pin: '1212', poolStart: 6001, poolEnd: 7999 },
+    'EMP-006': { name: 'انور خان', pin: '1515', poolStart: 8001, poolEnd: 8999 },
+    'EMP-007': { name: 'قاری خان عباس', pin: '1313', poolStart: 9001, poolEnd: 9999 }
+  };
+
+  let user = null;
+  let tankKg = parseFloat(localStorage.getItem('AAGC_TANK_KG') || '40000');
+  let salesDB = JSON.parse(localStorage.getItem('AAGC_P2_SALES') || '[]');
+  let compDebts = JSON.parse(localStorage.getItem('AAGC_P2_COMP_DEBTS') || '[]');
+  let settlements = JSON.parse(localStorage.getItem('AAGC_P2_SETTLE') || '[]');
+  let tankerLogs = JSON.parse(localStorage.getItem('AAGC_P2_TANKERS') || '[]');
+  let extDrivers = JSON.parse(localStorage.getItem('AAGC_P2_EXT_DRV') || '[]');
+
+  // نرخ ‌های قفل‌ شده از فاز اول (پیش‌ فرض: 65، 61.5، 63.5)
+  const rates = JSON.parse(localStorage.getItem('AAGC_PHASE1_RATES') || '{"retail":65,"whole1":61.5,"whole2":63.5}');
+
+  function tickClock() {
+    const now = new Date();
+    const str = now.toLocaleDateString('fa-AF') + ' | ' + now.toLocaleTimeString('fa-AF');
+    document.getElementById('liveClock').innerText = str;
+    if (document.getElementById('sDateTime')) {
+      document.getElementById('sDateTime').value = str;
+    }
+    document.getElementById('topTankInfo').innerText = `⛽ موجودی تانک: ${tankKg.toLocaleString()} KG`;
+  }
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  function login() {
+    const id = document.getElementById('inUserId').value.trim().toUpperCase();
+    const pin = document.getElementById('inUserPin').value.trim();
+    const emp = EMPLOYEES[id];
+    if (!emp || emp.pin !== pin) {
+      alert('کد شناسایی یا رمز اختصاصی اشتباه است!');
+      return;
+    }
+    user = { id, ...emp };
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('appPanel').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+
+    document.getElementById('lblUser').innerText = `${emp.name} (${id})`;
+    document.getElementById('lblSerialPool').innerText = `سهمیه سریال اختصاصی: ${emp.poolStart} تا ${emp.poolEnd}`;
+    document.getElementById('rRetail').innerText = rates.retail;
+    document.getElementById('rW1').innerText = rates.whole1;
+    document.getElementById('rW2').innerText = rates.whole2;
+
+    // تنظیم تاریخ پیش‌ فرض سر رسید قرض (۳۰ روز بعد)
+    const nextMonth = new Date();
+    nextMonth.setDate(nextMonth.getDate() + 30);
+    document.getElementById('sDueDate').value = nextMonth.toISOString().split('T')[0];
+
+    refreshBillSerial();
+    onCustTypeChange();
+    renderAllTables();
+  }
+
+  function logout() {
+    user = null;
+    document.getElementById('appPanel').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+  }
+
+  function openTab(id, btn) {
+    ['tSales', 'tSettle', 'tDebts', 'tTanker', 'tDrivers', 'tQR'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    btn.classList.add('active');
+    renderAllTables();
+  }
+
+  function refreshBillSerial() {
+    if (!user) return;
+    let cur = parseInt(localStorage.getItem('P2_SEQ_' + user.id) || user.poolStart);
+    document.getElementById('sSerial').value = `AAGC-BL-${user.id.slice(-3)}-${cur}`;
+  }
+
+  function onCustTypeChange() {
+    const t = document.getElementById('sCustType').value;
+    if (t === 'DAILY') document.getElementById('sRate').value = rates.retail;
+    else if (t === 'CONTRACT') document.getElementById('sRate').value = rates.whole1;
+    else document.getElementById('sRate').value = rates.whole2;
+    calcSale();
+  }
+
+  function calcSale() {
+    const w = parseFloat(document.getElementById('sWeight').value) || 0;
+    const r = parseFloat(document.getElementById('sRate').value) || 0;
+    const paid = parseFloat(document.getElementById('sPaid').value) || 0;
+    const total = Math.round(w * r);
+    const rem = total - paid;
+
+    document.getElementById('sTotal').value = total;
+    document.getElementById('sRemain').value = rem;
+
+    // فعال شدن قانون قرض ۱ ماهه حتی برای ۱ افغانی (بند ۶۰)
+    const creditBox = document.getElementById('creditSection');
+    if (rem > 0) {
+      creditBox.classList.remove('hidden');
+    } else {
+      creditBox.classList.add('hidden');
+    }
+  }
+
+  // امضا و شصت لمسی
+  function initCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let active = false;
+    const getPos = e => {
+      const r = c.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) };
+    };
+    c.addEventListener('mousedown', e => { active = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('mousemove', e => { if (!active) return; const p = getPos(e); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => active = false);
+    c.addEventListener('touchstart', e => { e.preventDefault(); active = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('touchmove', e => { e.preventDefault(); if (!active) return; const p = getPos(e); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('touchend', () => active = false);
+  }
+  ['canvasCust', 'canvasEmp', 'canvasSeiko', 'canvasFinance', 'canvasExtDrv'].forEach(initCanvas);
+
+  function clearSig(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function finalizeBill() {
+    const custType = document.getElementById('sCustType').value;
+    const custName = document.getElementById('sCustName').value.trim();
+    const w = parseFloat(document.getElementById('sWeight').value) || 0;
+    const rate = parseFloat(document.getElementById('sRate').value) || 0;
+    const total = parseFloat(document.getElementById('sTotal').value) || 0;
+    const paid = parseFloat(document.getElementById('sPaid').value) || 0;
+    const rem = total - paid;
+
+    if (!custName) return alert('اسم مشتری را وارد کنید.');
+    if (rem > 0 && custType === 'DAILY') {
+      alert('⛔ طبق قانون بند ۶۰: دادن قرض به مشتری روزمره / عام اکیداً ممنوع است ! مشتری باید قرار دادی یا عمده باشد.');
+      return;
+    }
+
+    const serial = document.getElementById('sSerial').value;
+    const dt = document.getElementById('sDateTime').value;
+    const due = rem > 0 ? document.getElementById('sDueDate').value : '-';
+
+    salesDB.unshift({
+      serial, dt, custType, custName, w, rate, total, paid, rem, due,
+      empId: user.id, empName: user.name, locked: true
+    });
+    localStorage.setItem('AAGC_P2_SALES', JSON.stringify(salesDB));
+
+    tankKg = Math.max(0, tankKg - w);
+    localStorage.setItem('AAGC_TANK_KG', tankKg);
+
+    let nextSeq = parseInt(localStorage.getItem('P2_SEQ_' + user.id) || user.poolStart) + 1;
+    localStorage.setItem('P2_SEQ_' + user.id, nextSeq);
+    refreshBillSerial();
+    renderAllTables();
+
+    alert(`🔒 بل ${serial} با موفقیت ثبت و قفل شد (غیر قابل ویرایش).`);
+  }
+
+  // چاپ بل 80mm و A4 مدرن (بند ۲۴ و ۲۹: اسم مشتری روی بل عمومی لو نمیرود)
+  function printBill(format) {
+    const serial = document.getElementById('sSerial').value;
+    const dt = document.getElementById('sDateTime').value;
+    const cust = document.getElementById('sCustName').value || 'مشتری محترم';
+    const w = document.getElementById('sWeight').value;
+    const r = document.getElementById('sRate').value;
+    const total = document.getElementById('sTotal').value;
+    const paid = document.getElementById('sPaid').value;
+    const rem = document.getElementById('sRemain').value;
+    const due = document.getElementById('sDueDate').value;
+    const custSig = document.getElementById('canvasCust').toDataURL();
+    const empSig = document.getElementById('canvasEmp').toDataURL();
+
+    const area = document.getElementById('printArea');
+    area.classList.remove('hidden');
+
+    if (format === 'A4') {
+      area.innerHTML = `
+        <div class="luxury-a4">
+          <div class="luxury-a4-header">
+            <div>
+              <h2 style="color:#F3D06B; border:none; margin:0; font-size:20px;">شرکت گاز مایع امین‌ الله احمدزی (AAGC)</h2>
+              <p style="font-size:12px; color:#E2E8F0;">اعتماد • کیفیت • رضایت | Aminullah Ahmadzai Liquified Gas Co.</p>
+            </div>
+            <div style="text-align:left; font-size:12px;">
+              <div><strong>شماره مسلسل بل:</strong> ${serial}</div>
+              <div><strong>تاریخ و ساعت:</strong> ${dt}</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px; font-size:13px;">
+            <strong>طرف قرار داد / خریدار:</strong> ${cust} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>کد صادر کننده:</strong> ${user.id}
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>شرح کالا</th><th>وزن خالص (KG)</th><th>نرخ فی کیلو (AFN)</th><th>مبلغ کل (AFN)</th><th>پرداختی  نقد</th><th>باقیمانده</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>گاز مایع استاندارد (LPG)</td>
+                <td>${w} کیلوگرام</td>
+                <td>${r} AFN</td>
+                <td><strong>${Number(total).toLocaleString()} AFN</strong></td>
+                <td>${Number(paid).toLocaleString()} AFN</td>
+                <td style="color:red;"><strong>${Number(rem).toLocaleString()} AFN</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          ${Number(rem) > 0 ? `<p style="margin-top:10px; color:#B91C1C; font-size:12px; font-weight:bold;">تعهد بازپرداخت قرض (مهلت ۱ ماهه): خریدار متعهد است مبلغ باقیمانده را حداکثر تا تاریخ ${due} تصفیه نماید.</p>` : ''}
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:26px; padding-top:14px; border-top:1px solid #CBD5E1;">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <div class="thumb-frame">
+                <strong>محل شصت / اثر انگشت</strong>
+                <span>(Thumb / Fingerprint)</span>
+              </div>
+              <div>
+                <strong style="font-size:12px;">امضای دیجیتال مشتری:</strong><br>
+                <img src="${custSig}" style="height:60px; border-bottom:1px solid #000;" />
+              </div>
+            </div>
+            <div style="text-align:left;">
+              <strong style="font-size:12px;">مهر و امضای نماینده شرکت AAGC:</strong><br>
+              <img src="${empSig}" style="height:60px; border-bottom:1px solid #000;" />
+            </div>
+          </div>
+
+          <div style="margin-top:18px; text-align:center; font-size:11px; color:#475569; border-top:2px solid #0B2545; padding-top:8px;">
+            کابل ، ناحیه ۱۲، سرک عمومی ارزان قیمت ، نزدیک سه ‌راهی شهرک سلیم کاروان | شماره تماس: 0780060606 - 078585853
+          </div>
+        </div>`;
+    } else {
+      area.innerHTML = `
+        <div class="thermal-80">
+          <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+            <strong>شرکت گاز مایع امین‌ الله احمدزی</strong><br>
+            <span>سریال: ${serial}</span><br>
+            <span>${dt}</span>
+          </div>
+          <div>مشتری: ${cust}</div>
+          <div>مقدار گاز: ${w} KG × ${r} AFN</div>
+          <div style="font-size:13px; margin:4px 0;"><strong>مبلغ کل: ${Number(total).toLocaleString()} AFN</strong></div>
+          <div>نقد: ${Number(paid).toLocaleString()} | باقی: ${Number(rem).toLocaleString()}</div>
+          <div style="text-align:center; margin-top:8px; border-top:1px dashed #000; padding-top:5px;">
+            اعتماد ، کیفیت ، رضایت<br>تماس: 0780060606 - 0785858553
+          </div>
+        </div>`;
+    }
+    window.print();
+    area.classList.add('hidden');
+  }
+
+  // تصفیه روزانه بین گدام و مدیر مالی (بند ۳۹)
+  function submitDailySettlement() {
+    const amt = parseFloat(document.getElementById('settleHandoverAmt').value) || 0;
+    if (amt <= 0) return alert('مبلغ پول نقد تحویلی را وارد کنید.');
+
+    settlements.unshift({
+      date: new Date().toLocaleDateString('fa-AF'),
+      amt,
+      from: user.name,
+      to: 'حاجی صاحب همایون (مدیر مالی - EMP-003)',
+      status: '🔒 امضا و اقرار دو طرفه انجام شد'
+    });
+    localStorage.setItem('AAGC_P2_SETTLE', JSON.stringify(settlements));
+    renderAllTables();
+    alert('✅ خط تصفیه و اقرار تحویل پول نقد بین بخش گدام / سیکو و مدیریت مالی با موفقیت قفل شد.');
+  }
+
+  // قرض مردم بالای شرکت (بند ۳۱)
+  function addCompanyDebt() {
+    const name = document.getElementById('compDebtName').value.trim();
+    const amt = parseFloat(document.getElementById('compDebtAmt').value) || 0;
+    const note = document.getElementById('compDebtNote').value.trim();
+    if (!name || amt <= 0) return alert('اسم طلب کار و مبلغ را وارد کنید.');
+
+    compDebts.unshift({ name, amt, note, date: new Date().toLocaleDateString('fa-AF') });
+    localStorage.setItem('AAGC_P2_COMP_DEBTS', JSON.stringify(compDebts));
+    document.getElementById('compDebtName').value = '';
+    document.getElementById('compDebtAmt').value = '';
+    renderAllTables();
+  }
+
+  // تخلیه تانکر ، هینو و مازدا (بند ۳ و ۲۲)
+  function calcNetTanker() {
+    const w1 = parseFloat(document.getElementById('vWeight1').value) || 0;
+    const w2 = parseFloat(document.getElementById('vWeight2').value) || 0;
+    document.getElementById('vNetKg').value = Math.max(0, w1 - w2);
+  }
+
+  function saveTankerUnload() {
+    const vType = document.getElementById('vType').value;
+    const plate = document.getElementById('vPlate').value.trim();
+    const net = parseFloat(document.getElementById('vNetKg').value) || 0;
+    if (!plate || net <= 0) return alert('مشخصات موتر و وزن خالص را بررسی کنید.');
+
+    const docNo = 'IN-' + Math.floor(10000 + Math.random() * 90000);
+    tankerLogs.unshift({ docNo, vType, plate, net, dt: new Date().toLocaleString('fa-AF') });
+    localStorage.setItem('AAGC_P2_TANKERS', JSON.stringify(tankerLogs));
+
+    tankKg += net;
+    localStorage.setItem('AAGC_TANK_KG', tankKg);
+    renderAllTables();
+    alert(`✅ ورود گاز (${net.toLocaleString()} کیلوگرام) با موفقیت ثبت شد.`);
+  }
+
+  // دریوران بیرونی و تحفه (بند ۴۷)
+  function registerExternalDriver() {
+    const name = document.getElementById('extDrvName').value.trim();
+    const kg = parseFloat(document.getElementById('extDrvKg').value) || 0;
+    const giftType = document.getElementById('extDrvGiftType').value;
+    const giftVal = document.getElementById('extDrvGiftVal').value.trim();
+    if (!name) return alert('اسم دریور بیرونی را وارد کنید.');
+
+    const qrCode = 'AAGC-DRV-' + Math.floor(1000 + Math.random() * 9000);
+    extDrivers.unshift({ qrCode, name, kg, gift: `${giftVal} (${giftType})`, verified: '✅ با حضور دریور و شصت تایید شد' });
+    localStorage.setItem('AAGC_P2_EXT_DRV', JSON.stringify(extDrivers));
+    renderAllTables();
+    alert(`✅ دریور بیرونی با کد QR اختصاصی ${qrCode} ثبت و شصت تایید شد.`);
+  }
+
+  // تولید QR Code شرکت (بند ۲۵)
+  function generateCompanyQR() {
+    const cat = document.getElementById('qrCategory').value;
+    const code = document.getElementById('qrItemCode').value.trim();
+    if (!code) return alert('کد یا نام آیتم را وارد کنید.');
+
+    const payload = encodeURIComponent(`AAGC|${cat}|${code}|TEL:0786868282`);
+    document.getElementById('qrLabelTitle').innerText = `کد رسمی: AAGC-${cat}-${code}`;
+    document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${payload}`;
+    document.getElementById('qrOutputBox').style.display = 'block';
+  }
+
+  function renderAllTables() {
+    let cashToday = 0, debtToday = 0;
+    salesDB.forEach(s => {
+      cashToday += Number(s.paid) || 0;
+      debtToday += Number(s.rem) || 0;
+    });
+    document.getElementById('settleCashTotal').value = cashToday.toLocaleString() + ' AFN';
+    document.getElementById('settleDebtTotal').value = debtToday.toLocaleString() + ' AFN';
+
+    document.getElementById('settleBody').innerHTML = settlements.map(st =>
+      `<tr><td>${st.date}</td><td>${Number(st.amt).toLocaleString()} AFN</td><td>${st.from}</td><td>${st.to}</td><td>${st.status}</td></tr>`
+    ).join('');
+
+    document.getElementById('custDebtBody').innerHTML = salesDB.filter(s => s.rem > 0).map(s =>
+      `<tr><td>${s.custName}</td><td style="color:red;"><strong>${Number(s.rem).toLocaleString()} AFN</strong></td><td>${s.due}</td><td>${s.empName}</td></tr>`
+    ).join('');
+
+    document.getElementById('compDebtBody').innerHTML = compDebts.map(d =>
+      `<tr><td>${d.name}</td><td><strong>${Number(d.amt).toLocaleString()} AFN</strong></td><td>${d.note}</td><td>${d.date}</td></tr>`
+    ).join('');
+
+    document.getElementById('tankerLogBody').innerHTML = tankerLogs.map(t =>
+      `<tr><td>${t.docNo}</td><td>${t.vType}</td><td>${t.plate}</td><td>${Number(t.net).toLocaleString()} KG</td><td>${t.dt}</td></tr>`
+    ).join('');
+
+    document.getElementById('extDrvBody').innerHTML = extDrivers.map(d =>
+      `<tr><td><strong>${d.qrCode}</strong></td><td>${d.name}</td><td>${d.kg} KG</td><td>${d.gift}</td><td>${d.verified}</td></tr>`
+    ).join('');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAGC PHASE 3 | منابع بشری ، تعهد ‌نامه ، معاشات ، غذا و گشت شبانه</title>
+  <style>
+    :root {
+      --navy-dark: #061121;
+      --navy: #0B2545;
+      --blue: #134675;
+      --gold: #D4AF37;
+      --gold-bright: #F3D06B;
+      --emerald: #10B981;
+      --red: #DC2626;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy), var(--blue));
+      color: #fff; padding: 16px 20px; border-bottom: 4px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { font-size: 1.18rem; color: var(--gold-bright); }
+    header p { font-size: 0.8rem; color: #CBD5E1; }
+
+    .top-strip {
+      background: #0F172A; color: #E2E8F0; padding: 8px 18px; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .pill { padding: 3px 10px; border-radius: 20px; font-weight: bold; font-size: 0.74rem; }
+    .pill-gold { background: rgba(212,175,55,0.2); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .pill-green { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid var(--emerald); }
+
+    .container { max-width: 1150px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 18px; border-top: 4px solid var(--navy);
+    }
+    .card-gold { border-top: 4px solid var(--gold); background: #FFFDF7; }
+    .hidden { display: none !important; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+
+    h2 { color: var(--navy); font-size: 1.06rem; margin-bottom: 12px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; }
+    h3 { color: var(--navy); font-size: 0.95rem; margin-bottom: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: bold; color: var(--navy); margin-bottom: 4px; margin-top: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.88rem; background: #fff; outline: none;
+    }
+    input[readonly] { background: #E2E8F0; color: #334155; font-weight: bold; }
+
+    .btn {
+      background: var(--navy); color: #fff; border: none; padding: 10px 15px;
+      border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.84rem;
+      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B48A1E); color: var(--navy-dark); }
+    .btn-green { background: var(--emerald); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; background: #E2E8F0; padding: 6px; border-radius: 12px; }
+    .tab-btn { flex: 1; min-width: 120px; background: transparent; color: var(--navy); border: none; padding: 9px 6px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.77rem; }
+    .tab-btn.active { background: var(--navy); color: var(--gold-bright); }
+
+    .sig-box { border: 2px dashed var(--navy); border-radius: 10px; background: #F8FAFC; padding: 8px; text-align: center; }
+    canvas { background: transparent; border: 1px solid #CBD5E1; border-radius: 6px; width: 100%; height: 115px; touch-action: none; cursor: crosshair; }
+
+    .warn-card { background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: 10px; padding: 12px; font-size: 0.82rem; color: #991B1B; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { background: var(--navy); color: var(--gold-bright); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; left: 0; top: 0; width: 100%; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>شرکت گاز مایع امین‌ الله احمدزی (AAGC) — فاز ۳: منابع بشری ، ضمانت‌ نامه و انضباط</h1>
+    <p>اعتماد ، کیفیت ، رضایت | تعهد نامه پرسونل ، حاضری ، معاشات ، برنامه غذای ۳ وقته ، صفا کاری و گشت شبانه</p>
+  </div>
+  <div style="text-align:left; font-size:0.8rem;">
+    <div id="liveClock" style="color:var(--gold-bright); font-weight:bold;">--</div>
+    <div>تماس: <strong>0786868282 | 0791856932</strong></div>
+  </div>
+</header>
+
+<div class="top-strip">
+  <div>
+    <span class="pill pill-green">● سیستم انضباطی و حسابداری معاشات (AFN)</span>
+    <span id="todayCleanStrip" class="pill pill-gold" style="margin-right:6px;">🧹 نوبت صفا کاری امروز: نصیر خان و انور خان</span>
+  </div>
+  <button id="logoutBtn" class="btn btn-red btn-sm hidden" onclick="logout()">خروج</button>
+</div>
+
+<div class="container">
+
+  <!-- صفحه ورود -->
+  <div id="loginBox" class="card" style="max-width:440px; margin:30px auto;">
+    <h2 style="text-align:center;">ورود به پنل منابع بشری و انضباط AAGC</h2>
+    <label>کد شناسایی (ID):</label>
+    <input type="text" id="inId" placeholder="مثلاً: EMP-001 یا EMP-007" style="text-transform:uppercase;" />
+    <label>رمز ورود (PIN):</label>
+    <input type="password" id="inPin" placeholder="••••" onkeypress="if(event.key==='Enter') login()" />
+    <button class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="login()">ورود به سیستم</button>
+    <div style="margin-top:10px; font-size:0.74rem; color:var(--muted); text-align:center;">
+      رئیس (EMP-001 / 1111) | معاون (EMP-002 / 2222) | نوکریوال (EMP-007 / 7777)
+    </div>
+  </div>
+
+  <!-- پنل اصلی فاز ۳ -->
+  <div id="appPanel" class="hidden">
+
+    <div class="card" style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong id="lblWelcome" style="color:var(--navy);"></strong>
+      <span id="lblAttState" class="pill pill-gold">حاضری امروز ثبت شد</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tGuarantee', this)">📜 تعهد نامه و ضمانت نامه (بند ۱۰)</button>
+      <button class="tab-btn" onclick="openTab('tPayroll', this)">💵 حاضری ، معاش و پیش‌ پرداخت (بند ۴۳)</button>
+      <button class="tab-btn" onclick="openTab('tExpenses', this)">💸 مصارف شرکت (بند ۴۴)</button>
+      <button class="tab-btn" onclick="openTab('tFoodClean', this)">🍽️ غذای ۳ وقته و تمیز کاری (بند ۷ و ۸)</button>
+      <button class="tab-btn" onclick="openTab('tPatrol', this)">🛡️ گشت شبانه و شواهد (بند ۳۲)</button>
+      <button class="tab-btn" onclick="openTab('tLaws', this)">⚖️ افزودن و تغییر قوانین (بند ۶۲)</button>
+    </div>
+
+    <!-- تب ۱: فورم تعهد نامه و ضمانت‌ نامه با شصت شفاف و شواهد ضامن (بند ۱۰) -->
+    <div id="tGuarantee" class="card card-gold">
+      <h2>📜 پرونده استخدام ، تعهد نامه دو لایحه و ضمانت‌ نامه معتبر (بند ۱۰)</h2>
+      <div class="warn-card">
+        <strong>⚠️ هشدار ایمنی و حقوقی مهم:</strong> به دلیل حساسیت بالای تأسیسات گاز مایع (LPG) و دستگاه سیکو ، کوچک ‌ترین غفلت یا بی‌ احتیاطی میتواند باعث خسارات جانی و مالی جبران ‌ناپذیر شود . بنابراین ارائه <strong>ضامن معتبر (کفیل)</strong> همراه با ثبت شواهد ، عکس تذکره/جواز ، شماره تماس و شصت دیجیتال شفاف (PNG) برای تمامی پرسونل الزامی است.
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>انتخاب کارمند:</label>
+          <select id="gEmpSelect">
+            <option value="EMP-003 | حاجی صاحب همایون">EMP-003 — حاجی صاحب همایون</option>
+            <option value="EMP-004 | نصیر خان سهاک">EMP-004 — نصیر خان سهاک</option>
+            <option value="EMP-005 | اعجاز خان بابک">EMP-005 — اعجاز خان بابک</option>
+            <option value="EMP-006 | انور خان">EMP-006 — انور خان</option>
+            <option value="EMP-007 | قاری خان عباس">EMP-007 — قاری خان عباس</option>
+          </select>
+        </div>
+        <div>
+          <label>نمبر تذکره و شماره تماس کارمند:</label>
+          <input type="text" id="gEmpTazkira" placeholder="نمبر تذکره / 078XXXXXXX" />
+        </div>
+        <div>
+          <label>اسم کامل و اسم ولد ضامن معتبر (کفیل):</label>
+          <input type="text" id="gGuarName" placeholder="اسم و ولد ضامن" />
+        </div>
+        <div>
+          <label>شماره تذکره / جواز و شماره تماس ضامن:</label>
+          <input type="text" id="gGuarPhone" placeholder="شماره تذکره / 078XXXXXXX" />
+        </div>
+        <div>
+          <label>آدرس دقیق دوکان یا سکونت ضامن:</label>
+          <input type="text" id="gGuarAddr" placeholder="کابل، ناحیه، گذر..." />
+        </div>
+        <div>
+          <label>درج عکس / تذکره ضامن:</label>
+          <input type="file" id="gProofFile" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="sig-box">
+          <label>👆 شصت و امضای شفاف کارمند (PNG بدون پس‌ زمینه):</label>
+          <canvas id="cEmpThumb" width="320" height="115"></canvas>
+          <div style="margin-top:4px; display:flex; gap:6px; justify-content:center;">
+            <button type="button" class="btn btn-sm" onclick="clearC('cEmpThumb')">حذف کردن</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="downloadPNG('cEmpThumb', 'Emp_Thumb')">⬇️ دانلود PNG شفاف</button>
+          </div>
+        </div>
+        <div class="sig-box">
+          <label>👆 شصت و امضای شفاف ضامن معتبر (کفیل):</label>
+          <canvas id="cGuarThumb" width="320" height="115"></canvas>
+          <div style="margin-top:4px; display:flex; gap:6px; justify-content:center;">
+            <button type="button" class="btn btn-sm" onclick="clearC('cGuarThumb')">پاک کردن</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="downloadPNG('cGuarThumb', 'Guarantor_Thumb')">⬇️ دانلود PNG شفاف</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="saveGuaranteeRecord()">🔒 ثبت نهایی ضمانت‌ نامه و قفل در سیستم</button>
+        <button class="btn btn-gold" onclick="printGuaranteeForm()">🖨️ چاپ ضمانت ‌نامه رسمی A4</button>
+      </div>
+
+      <table>
+        <thead><tr><th>کد پرونده</th><th>کارمند</th><th>ضامن معتبر</th><th>تماس ضامن</th><th>وضعیت ثبوت</th></tr></thead>
+        <tbody id="guaranteeTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۲: حاضری ، معاشات ، پیش‌ پرداخت و کسر قرض تاخیری (بند ۴۳ و ۶۰) -->
+    <div id="tPayroll" class="card hidden">
+      <h2>💵 سیستم جامع حاضری (آفلاین/آنلاین) ، معاشات و پیش ‌پرداخت پرسونل (بند ۴۳)</h2>
+      <div class="grid-4">
+        <div>
+          <label>انتخاب کارمند:</label>
+          <select id="payEmpSelect">
+            <option value="EMP-003">EMP-003 — حاجی صاحب همایون (7,000 AFN)</option>
+            <option value="EMP-004">EMP-004 — نصیر خان سهاک (7,000 AFN)</option>
+            <option value="EMP-005">EMP-005 — اعجاز خان بابک (5,000 AFN)</option>
+            <option value="EMP-006">EMP-006 — انور خان (2,400 AFN)</option>
+            <option value="EMP-007">EMP-007 — قاری خان عباس (2,000 AFN)</option>
+          </select>
+        </div>
+        <div>
+          <label>نوع عملیات مالی پرسونل:</label>
+          <select id="payActionType">
+            <option value="ADVANCE">پرداخت مساعده / پیش‌پرداخت معاش</option>
+            <option value="DEBT_DEDUCT">کسر جریمه قرض معوقه مشتری (بند ۶۰)</option>
+            <option value="SALARY_PAID">تصفیه معاش ماهانه</option>
+          </select>
+        </div>
+        <div>
+          <label>مبلغ (افغانی - AFN):</label>
+          <input type="number" id="payAmount" placeholder="مثلاً: 1500" />
+        </div>
+        <div>
+          <label>توضیحات / بابت:</label>
+          <input type="text" id="payNote" placeholder="مثلاً: پیش ‌پرداخت برج جدی" />
+        </div>
+      </div>
+      <button class="btn btn-gold" style="margin-top:10px;" onclick="recordPayrollTxn()">✅ ثبت در جدول معاشات و پیش‌ پرداخت</button>
+
+      <table>
+        <thead><tr><th>کد کارمند</th><th>نوع تراکنش</th><th>مبلغ (AFN)</th><th>توضیحات</th><th>تاریخ و ساعت</th></tr></thead>
+        <tbody id="payrollBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۳: کنترول و کامل مصارف شرکت (بند ۴۴) -->
+    <div id="tExpenses" class="card hidden">
+      <h2>💸 ثبت و کنترل جامع مصارف شرکت (مبنای حسابداری افغانی - بند ۴۴)</h2>
+      <div class="grid-3">
+        <div>
+          <label>دسته‌ بندی مصرف:</label>
+          <select id="expCat">
+            <option value="غذای ۳ وقته هوتل">غذای ۳ وقته هوتل برای کارمندان</option>
+            <option value="تیل و روغن جنراتور و موتر">تیل و روغن جنراتور / موترها</option>
+            <option value="ترمیمات سیکو و تجهیزات">ترمیمات سیکو و تجهیزات</option>
+            <option value="برق، انترنت و کرایه">برق ، انترنت و مصارف اداری</option>
+            <option value="سایر مصارف متفرقه">سایر مصارف متفرقه</option>
+          </select>
+        </div>
+        <div>
+          <label>شرح دقیق مصرف:</label>
+          <input type="text" id="expDesc" placeholder="مثلاً: حساب غذای چاشت و شب هوتل" />
+        </div>
+        <div>
+          <label>مبلغ مصرف (AFN):</label>
+          <input type="number" id="expAmt" placeholder="مثلاً: 1200" />
+        </div>
+      </div>
+      <button class="btn btn-red" style="margin-top:10px;" onclick="addExpense()">ثبت مصرف در دفتر کل</button>
+
+      <table>
+        <thead><tr><th>شماره سند</th><th>دسته‌ بندی</th><th>شرح مصرف</th><th>مبلغ (AFN)</th><th>ثبت ‌کننده</th><th>زمان</th></tr></thead>
+        <tbody id="expBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۴: جدول تعیین غذای ۳ وقته هفته گی/ روزانه و نوبت تمیز کاری (بند ۷ و ۸) -->
+    <div id="tFoodClean" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <h2>🍽️ جدول تعیین غذای ۳ وقته (هفتگی / روزانه - بند ۷)</h2>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+            پخت‌ وپز در محوطه اکیداً ممنوع است و ۳ وعده غذا از هوتل تهیه می‌شود.
+          </p>
+          <label>انتخاب روز هفته:</label>
+          <select id="fDay">
+            <option>شنبه</option><option>یک ‌شنبه</option><option>دوشنبه</option>
+            <option>سه ‌شنبه</option><option>چهار شنبه</option><option>پنج ‌شنبه</option><option>جمعه</option>
+          </select>
+          <label>صبحانه / چاشت / شب:</label>
+          <input type="text" id="fMeals" placeholder="صبح: چای و نان | چاشت: قابلی پلو | شب: کباب" />
+          <button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="saveFoodPlan()">تایید و به‌روز رسانی برنامه غذایی</button>
+          <table>
+            <thead><tr><th>روز</th><th>برنامه ۳ وعده غذا</th></tr></thead>
+            <tbody id="foodTableBody"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>🧹 تعیین نوبت تمیز ‌کاری و صفا کاری (بند ۸)</h2>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+            آوردن غذا از هوتل ، شستشوی ظروف و تمیز کاری دفتر و ساحه سیکو به صورت نوبتی است.
+          </p>
+          <label>مسئولین صفاکاری و آوردن غذا امروز:</label>
+          <input type="text" id="cStaffNames" value="نصیر خان سهاک و انور خان" />
+          <label>محدوده نظافت:</label>
+          <input type="text" id="cArea" value="دفتر مرکزی ، محوطه سیکو و ظروف غذا خوری" />
+          <button class="btn btn-green btn-sm" style="margin-top:8px;" onclick="updateCleaningDuty()">ابلاغ نوبت صفاکاری</button>
+          <div id="cleanLogBox" style="margin-top:12px; padding:10px; background:#ECFDF5; border-radius:8px; font-size:0.82rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تب ۵: گشت شبانه و نوکریوالی با شواهد GPS و عکس (بند ۳۲) -->
+    <div id="tPatrol" class="card hidden">
+      <h2>🛡️ ثبت گشت‌ زنی و نوکریوالی شبانه با شواهد کامل (بند ۳۲)</h2>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        نوکریوال شب موظف است هر ۲ ساعت یک‌ بار ۶ نقطه حساس محوطه را بررسی کرده و همراه با عکس و مختصات GPS ثبت کند.
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>نقطه بازرسی محوطه:</label>
+          <select id="pPoint">
+            <option>نقطه ۱: دروازه عمومی و قفل ‌ها</option>
+            <option>نقطه ۲: تانکر های اصلی ذخیره گاز</option>
+            <option>نقطه ۳: دستگاه پرکاری سیکو و وال‌ ها</option>
+            <option>نقطه ۴: گدام بالون ‌های پر و خالی</option>
+            <option>نقطه ۵: اتاق جنراتور و اطفائیه</option>
+            <option>نقطه ۶: دیوار های محیطی و روشنایی</option>
+          </select>
+        </div>
+        <div>
+          <label>گرفتن عکس زنده از محل (شواهد تصویری):</label>
+          <input type="file" id="pPhoto" accept="image/*" capture="environment" />
+        </div>
+        <div>
+          <label>گزارش وضعیت:</label>
+          <input type="text" id="pStatus" value="امن ، بدون نشتی و قفل‌ ها سالم است" />
+        </div>
+      </div>
+      <button class="btn btn-green" style="margin-top:10px;" onclick="submitNightPatrol()">📍 ثبت گشت شبانه با ساعت دقیق و GPS</button>
+
+      <table>
+        <thead><tr><th>شماره گشت</th><th>نقطه بازرسی</th><th>نوکریوال</th><th>موقعیت GPS</th><th>زمان ثبت</th><th>وضعیت</th></tr></thead>
+        <tbody id="patrolTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- تب ۶: پنل پویا برای افزودن و تغییر قوانین در آینده (بند ۶۲) -->
+    <div id="tLaws" class="card hidden">
+      <h2>⚖️ پنل افزودن ، ویرایش و مدیریت قوانین و مقررات شرکت در آینده (بند ۶۲)</h2>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        رئیس و معاون میتوانند در هر زمان قوانین جدید را از کوچک ‌ترین بخش تا کل شرکت اضافه یا اصلاح و ویرایش کنند.
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>بخش مربوطه:</label>
+          <select id="lawCat">
+            <option value="ایمنی و اطفائیه">ایمنی و اطفائیه</option>
+            <option value="مالی و قرضداری">مالی و قرضداری</option>
+            <option value="انضباط پرسونل و حاضری">انضباط پرسونل و حاضری</option>
+            <option value="توزیع و راننده گان">توزیع و راننده گان</option>
+          </select>
+        </div>
+        <div>
+          <label>عنوان ماده قانونی:</label>
+          <input type="text" id="lawTitle" placeholder="مثلاً: جریمه تاخیر در حاضری صبح" />
+        </div>
+        <div>
+          <label>متن کامل قانون:</label>
+          <input type="text" id="lawText" placeholder="شرح قانون جدید را بنویسید..." />
+        </div>
+      </div>
+      <button class="btn btn-gold" style="margin-top:10px;" onclick="addNewCompanyLaw()">➕ ثبت و ابلاغ قانون جدید به کل سیستم</button>
+
+      <table>
+        <thead><tr><th>کد قانون</th><th>بخش</th><th>عنوان</th><th>متن قانون</th><th>تاریخ تصویب</th></tr></thead>
+        <tbody id="lawsTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div id="printArea" class="hidden"></div>
+
+<script>
+  const STAFF_P3 = {
+    'EMP-001': { name: 'حاجی امین‌ الله احمدزی', pin: '0786', isAdmin: true },
+    'EMP-002': { name: 'احمد الهام توخی', pin: '7866', isAdmin: true },
+    'EMP-003': { name: 'حاجی صاحب همایون', pin: '078606', isAdmin: false },
+    'EMP-004': { name: 'نصیر خان سهاک', pin: '07866', isAdmin: false },
+    'EMP-005': { name: 'اعجاز خان بابک', pin: '1212', isAdmin: false },
+    'EMP-006': { name: 'انور خان', pin: '1515', isAdmin: false },
+    'EMP-007': { name: 'قاری خان عباس', pin: '1313', isAdmin: false }
+  };
+
+  let curUser = null;
+  let guarantees = JSON.parse(localStorage.getItem('AAGC_P3_GUAR') || '[]');
+  let payrollLogs = JSON.parse(localStorage.getItem('AAGC_P3_PAY') || '[]');
+  let expenses = JSON.parse(localStorage.getItem('AAGC_P3_EXP') || '[]');
+  let patrols = JSON.parse(localStorage.getItem('AAGC_P3_PATROL') || '[]');
+  let laws = JSON.parse(localStorage.getItem('AAGC_P3_LAWS') || JSON.stringify([
+    { id: 'LAW-01', cat: 'ایمنی و اطفائیه', title: 'ممنوعیت آتش و موبایل', text: 'روشن کردن آتش و موبایل در ۱۵ متری تانکر ها و سیکو اکیداً ممنوع است.', date: '1405/09/28' },
+    { id: 'LAW-02', cat: 'مالی و قرضداری', title: 'مهلت ۱ ماهه قرض', text: 'قرض فقط به مشتریان معتبر با شصت دو طرفه و مهلت ۳۰ روز داده می‌شود.', date: '1405/09/28' }
+  ]));
+  let foodSchedule = JSON.parse(localStorage.getItem('AAGC_P3_FOOD') || JSON.stringify([
+    { day: 'شنبه', meals: 'صبح: چای و نان گرم | چاشت: قابلی پلو | شب: کباب و دوغ' },
+    { day: 'یک‌شنبه', meals: 'صبح: تخم مرغ و پنیر | چاشت: کچالو قورمه | شب: لوبیا چیتی' }
+  ]));
+
+  setInterval(() => {
+    const now = new Date();
+    document.getElementById('liveClock').innerText = now.toLocaleDateString('fa-AF') + ' | ' + now.toLocaleTimeString('fa-AF');
+  }, 1000);
+
+  function login() {
+    const id = document.getElementById('inId').value.trim().toUpperCase();
+    const pin = document.getElementById('inPin').value.trim();
+    const u = STAFF_P3[id];
+    if (!u || u.pin !== pin) return alert('کد یا رمز اشتباه است!');
+    curUser = { id, ...u };
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('appPanel').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    document.getElementById('lblWelcome').innerText = `خوش آمدید، ${u.name} (${id})`;
+    document.getElementById('lblAttState').innerText = `✅ حاضری ورود: ${new Date().toLocaleTimeString('fa-AF')}`;
+    renderAll();
+  }
+
+  function logout() {
+    curUser = null;
+    document.getElementById('appPanel').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+  }
+
+  function openTab(id, btn) {
+    ['tGuarantee', 'tPayroll', 'tExpenses', 'tFoodClean', 'tPatrol', 'tLaws'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  // امضا و شصت شفاف PNG
+  function initPad(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let d = false;
+    const pos = e => {
+      const r = c.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) };
+    };
+    c.addEventListener('mousedown', e => { d = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('mousemove', e => { if (!d) return; const p = pos(e); ctx.lineWidth = 2.6; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => d = false);
+    c.addEventListener('touchstart', e => { e.preventDefault(); d = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('touchmove', e => { e.preventDefault(); if (!d) return; const p = pos(e); ctx.lineWidth = 2.6; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('touchend', () => d = false);
+  }
+  ['cEmpThumb', 'cGuarThumb'].forEach(initPad);
+
+  function clearC(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function downloadPNG(id, prefix) {
+    const c = document.getElementById(id);
+    const a = document.createElement('a');
+    a.download = `${prefix}_AAGC_Transparent.png`;
+    a.href = c.toDataURL('image/png');
+    a.click();
+  }
+
+  function saveGuaranteeRecord() {
+    const emp = document.getElementById('gEmpSelect').value;
+    const gName = document.getElementById('gGuarName').value.trim();
+    const gPhone = document.getElementById('gGuarPhone').value.trim();
+    if (!gName || !gPhone) return alert('اسم و شماره تماس ضامن معتبر (کفیل) الزامی است!');
+
+    const docId = 'GRN-' + Math.floor(1000 + Math.random() * 9000);
+    guarantees.unshift({ docId, emp, gName, gPhone, status: '🔒 شصت شفاف + ثبوت ثبت شد' });
+    localStorage.setItem('AAGC_P3_GUAR', JSON.stringify(guarantees));
+    renderAll();
+    alert(`✅ پرونده ضمانت‌ نامه ${docId} با موفقیت ثبت و قفل شد.`);
+  }
+
+  function printGuaranteeForm() {
+    const emp = document.getElementById('gEmpSelect').value;
+    const empTaz = document.getElementById('gEmpTazkira').value || '---';
+    const gName = document.getElementById('gGuarName').value || '---';
+    const gPhone = document.getElementById('gGuarPhone').value || '---';
+    const gAddr = document.getElementById('gGuarAddr').value || '---';
+    const empImg = document.getElementById('cEmpThumb').toDataURL();
+    const guarImg = document.getElementById('cGuarThumb').toDataURL();
+
+    const area = document.getElementById('printArea');
+    area.classList.remove('hidden');
+    area.innerHTML = `
+      <div style="border:3px double #0B2545; padding:24px; line-height:1.8;">
+        <div style="text-align:center; border-bottom:2px solid #D4AF37; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">شرکت گاز مایع امین ‌الله احمدزی (AAGC)</h2>
+          <p>قرارداد استخدام ، تعهد نامه دو لایحه ایمنی و ضمانت‌ نامه معتبر (کفالت‌ نامه)</p>
+        </div>
+        <p><strong>مشخصات کارمند (مضمون ‌عنه):</strong> ${emp} | شماره تذکره و تماس: ${empTaz}</p>
+        <p><strong>مشخصات ضامن معتبر (کفیل):</strong> ${gName} | تذکره و تماس: ${gPhone} | آدرس: ${gAddr}</p>
+        <p style="margin-top:10px; text-align:justify;">
+          اینجانب ضامن فوق‌ الذکر ، ضمانت کامل مالی ، جانی ، اخلاقی و انضباطی کارمند نامبرده را در شرکت گاز مایع امین ‌الله احمدزی بر عهده میگیرم. نظر به حساسیت تأسیسات گاز و سیکو ، در صورت هرگونه غفلت ، بی‌ احتیاطی ، خیانت در امانت ، مفقودی بالون‌ ها یا عدم وصول قرض ‌های معوقه ، ضامن مکلف است ظرف ۴۸ ساعت کارمند را حاضر نموده و تمامی خسارات وارده را بدون عذر نقداً به اداره شرکت بپردازد.
+        </p>
+        <div style="display:flex; justify-content:space-between; margin-top:30px;">
+          <div>امضا و شصت کارمند:<br><img src="${empImg}" style="height:65px; border-bottom:1px solid #000;" /></div>
+          <div>امضا و شصت ضامن معتبر:<br><img src="${guarImg}" style="height:65px; border-bottom:1px solid #000;" /></div>
+          <div>مهر و تایید ریاست شرکت AAGC:<br><br>______________________</div>
+        </div>
+      </div>`;
+    window.print();
+    area.classList.add('hidden');
+  }
+
+  function recordPayrollTxn() {
+    const emp = document.getElementById('payEmpSelect').value;
+    const type = document.getElementById('payActionType').options[document.getElementById('payActionType').selectedIndex].text;
+    const amt = parseFloat(document.getElementById('payAmount').value) || 0;
+    const note = document.getElementById('payNote').value.trim();
+    if (amt <= 0) return alert('مبلغ را وارد کنید.');
+
+    payrollLogs.unshift({ emp, type, amt, note, dt: new Date().toLocaleString('fa-AF') });
+    localStorage.setItem('AAGC_P3_PAY', JSON.stringify(payrollLogs));
+    document.getElementById('payAmount').value = '';
+    renderAll();
+  }
+
+  function addExpense() {
+    const cat = document.getElementById('expCat').value;
+    const desc = document.getElementById('expDesc').value.trim();
+    const amt = parseFloat(document.getElementById('expAmt').value) || 0;
+    if (!desc || amt <= 0) return alert('شرح و مبلغ مصرف را وارد کنید.');
+
+    const id = 'EXP-' + Math.floor(1000 + Math.random() * 9000);
+    expenses.unshift({ id, cat, desc, amt, by: curUser.id, dt: new Date().toLocaleString('fa-AF') });
+    localStorage.setItem('AAGC_P3_EXP', JSON.stringify(expenses));
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmt').value = '';
+    renderAll();
+  }
+
+  function saveFoodPlan() {
+    const day = document.getElementById('fDay').value;
+    const meals = document.getElementById('fMeals').value.trim();
+    if (!meals) return alert('برنامه غذا را بنویسید.');
+    const idx = foodSchedule.findIndex(x => x.day === day);
+    if (idx >= 0) foodSchedule[idx].meals = meals;
+    else foodSchedule.push({ day, meals });
+    localStorage.setItem('AAGC_P3_FOOD', JSON.stringify(foodSchedule));
+    renderAll();
+  }
+
+  function updateCleaningDuty() {
+    const names = document.getElementById('cStaffNames').value.trim();
+    const area = document.getElementById('cArea').value.trim();
+    const txt = `مسئولین امروز: ${names} | محدوده: ${area}`;
+    localStorage.setItem('AAGC_P3_CLEAN', txt);
+    document.getElementById('todayCleanStrip').innerText = `🧹 ${txt}`;
+    document.getElementById('cleanLogBox').innerText = `✅ ثبت و ابلاغ شد: ${txt}`;
+  }
+
+  function submitNightPatrol() {
+    const point = document.getElementById('pPoint').value;
+    const status = document.getElementById('pStatus').value;
+    const save = gps => {
+      const id = 'PTR-' + Math.floor(1000 + Math.random() * 9000);
+      patrols.unshift({ id, point, guard: curUser.name, gps, dt: new Date().toLocaleTimeString('fa-AF'), status });
+      localStorage.setItem('AAGC_P3_PATROL', JSON.stringify(patrols));
+      renderAll();
+      alert('✅ گزارش گشت شبانه با شواهد GPS ثبت شد.');
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => save(`${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`), () => save('GPS-Offline'));
+    } else save('GPS-Offline');
+  }
+
+  function addNewCompanyLaw() {
+    if (!curUser || !curUser.isAdmin) return alert('⛔ فقط رئیس یا معاون مجاز به افزودن یا تغییر قوانین هستند.');
+    const cat = document.getElementById('lawCat').value;
+    const title = document.getElementById('lawTitle').value.trim();
+    const text = document.getElementById('lawText').value.trim();
+    if (!title || !text) return alert('عنوان و متن قانون را وارد کنید.');
+
+    const id = 'LAW-0' + (laws.length + 1);
+    laws.unshift({ id, cat, title, text, date: new Date().toLocaleDateString('fa-AF') });
+    localStorage.setItem('AAGC_P3_LAWS', JSON.stringify(laws));
+    document.getElementById('lawTitle').value = '';
+    document.getElementById('lawText').value = '';
+    renderAll();
+    alert('✅ قانون جدید به مقررات شرکت اضافه شد.');
+  }
+
+  function renderAll() {
+    document.getElementById('guaranteeTableBody').innerHTML = guarantees.map(g =>
+      `<tr><td>${g.docId}</td><td>${g.emp}</td><td>${g.gName}</td><td>${g.gPhone}</td><td>${g.status}</td></tr>`
+    ).join('');
+
+    document.getElementById('payrollBody').innerHTML = payrollLogs.map(p =>
+      `<tr><td>${p.emp}</td><td>${p.type}</td><td><strong>${Number(p.amt).toLocaleString()} AFN</strong></td><td>${p.note}</td><td>${p.dt}</td></tr>`
+    ).join('');
+
+    document.getElementById('expBody').innerHTML = expenses.map(e =>
+      `<tr><td>${e.id}</td><td>${e.cat}</td><td>${e.desc}</td><td><strong>${Number(e.amt).toLocaleString()} AFN</strong></td><td>${e.by}</td><td>${e.dt}</td></tr>`
+    ).join('');
+
+    document.getElementById('foodTableBody').innerHTML = foodSchedule.map(f =>
+      `<tr><td><strong>${f.day}</strong></td><td>${f.meals}</td></tr>`
+    ).join('');
+
+    document.getElementById('patrolTableBody').innerHTML = patrols.map(pt =>
+      `<tr><td>${pt.id}</td><td>${pt.point}</td><td>${pt.guard}</td><td>${pt.gps}</td><td>${pt.dt}</td><td>${pt.status}</td></tr>`
+    ).join('');
+
+    document.getElementById('lawsTableBody').innerHTML = laws.map(l =>
+      `<tr><td><strong>${l.id}</strong></td><td>${l.cat}</td><td>${l.title}</td><td>${l.text}</td><td>${l.date}</td></tr>`
+    ).join('');
+  }
+</script>
+
+</body>
+</html>

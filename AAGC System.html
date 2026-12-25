@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAGC ERP | سیستم جامع شرکت گاز مایع امین ‌الله احمدزی</title>
+  <style>
+    :root {
+      --navy: #0B2545;
+      --blue: #134675;
+      --gold: #D4AF37;
+      --red: #dc2626;
+      --green: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 30px; }
+    header { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 16px 20px; border-bottom: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { font-size: 1.2rem; color: var(--gold); }
+    header p { font-size: 0.8rem; color: #e2e8f0; }
+    .top-strip { background: #0f172a; color: #fff; padding: 7px 16px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .badge { padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 0.75rem; }
+    .badge-ok { background: var(--green); color: #fff; }
+    .badge-warn { background: #d97706; color: #fff; }
+    .container { max-width: 1080px; margin: 16px auto; padding: 0 12px; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); margin-bottom: 16px; border-top: 4px solid var(--navy); }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    h2, h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.05rem; }
+    label { display: block; font-size: 0.82rem; font-weight: bold; color: var(--navy); margin-bottom: 4px; margin-top: 8px; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #fff; }
+    input[readonly] { background: #e2e8f0; font-weight: bold; color: #334155; }
+    .btn { background: var(--navy); color: #fff; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.88rem; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-cyan { background: #0284c7; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; background: #e2e8f0; padding: 6px; border-radius: 10px; }
+    .tab-btn { flex: 1; min-width: 120px; background: transparent; color: var(--navy); border: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.82rem; }
+    .tab-btn.active { background: var(--navy); color: var(--gold); }
+    .widget { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 12px; border-radius: 10px; border-bottom: 3px solid var(--gold); }
+    .widget h4 { color: var(--gold); font-size: 0.85rem; margin-bottom: 4px; }
+    .widget p { font-size: 0.82rem; }
+    .sig-box { border: 2px dashed var(--navy); border-radius: 8px; background: #f8fafc; padding: 8px; text-align: center; }
+    canvas { background: transparent; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; height: 130px; touch-action: none; cursor: crosshair; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { background: var(--navy); color: #fff; }
+    .chat-box { height: 230px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #f8fafc; margin-bottom: 10px; }
+    .msg { padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 85%; font-size: 0.86rem; }
+    .msg-user { background: var(--navy); color: #fff; margin-right: auto; }
+    .msg-ai { background: #e2e8f0; color: #0f172a; margin-left: auto; }
+    .policy-box { background: #f8fafc; border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-size: 0.83rem; margin-bottom: 10px; }
+    .sos-pulse { animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.7); } 70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; padding: 10px; }
+
+    .receipt-a4 { border: 2px solid var(--navy); padding: 20px; background: #fff; }
+    .receipt-80mm { width: 78mm; margin: 0 auto; border: 1px dashed #000; padding: 10px; font-size: 11px; background: #fff; }
+    @media print {
+      body * { visibility: hidden; }
+      #printSection, #printSection * { visibility: visible; }
+      #printSection { position: fixed; left: 0; top: 0; width: 100%; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>شرکت گاز مایع امین‌ الله احمدزی (AAGC)</h1>
+    <p>اعتماد ، کیفیت ، رضایت | سیستم جامع آفلاین و آنلاین (بدون نیاز به سرور)</p>
+  </div>
+  <div style="text-align:left; font-size:0.8rem;">
+    <div id="liveClock">در حال بارگذاری...</div>
+    <div>تماس: <strong>0780060606 | 0785858553</strong></div>
+  </div>
+</header>
+
+<div class="top-strip">
+  <div>
+    <span id="netStatus" class="badge badge-ok">● آنلاین (آماده ارسال تلگرام)</span>
+    <span style="margin-right:8px;" id="tankSummaryTop">موجودی مخازن: 40,000 KG</span>
+  </div>
+  <button id="sosBtn" class="btn btn-red btn-sm sos-pulse hidden" onclick="triggerSOS()">🚨 حالت اضطراری (SOS)</button>
+</div>
+
+<div class="container">
+
+  <div id="loginBox" class="card" style="max-width:450px; margin:30px auto;">
+    <h2 style="text-align:center;">ورود به سیستم مرکزی AAGC</h2>
+    <p style="font-size:0.82rem; color:var(--muted); text-align:center; margin-bottom:10px;">کد کارمندی و رمز عبور خود را وارد کنید (حاضری خودکار ثبت میشود)</p>
+    <label>کد کارمندی (Employee Code):</label>
+    <select id="loginCode">
+      <option value="EMP-001">EMP-0786 — حاجی امین‌ الله احمدزی (رئیس عمومی)</option>
+      <option value="EMP-002">EMP-7866 — احمد الهام توخی (معاون عمومی)</option>
+      <option value="EMP-003">EMP-078606 — حاجی صاحب همایون (مدیر مالی و فروش)</option>
+      <option value="EMP-004">EMP-07866 — نصیر خان سهاک (گدام و فروش)</option>
+      <option value="EMP-005">EMP-1212 — اعجاز خان بابک (گدام و فروش)</option>
+      <option value="EMP-006">EMP-1515 — انور خان (راننده و توزیع)</option>
+      <option value="EMP-007">EMP-1313 — قاری خان عباس (محافظ و نوکریوال)</option>
+    </select>
+    <label>رمز مخفی ورود (PIN):</label>
+    <input type="password" id="loginPin" placeholder="رمز عبور را وارد کنید" />
+    <button class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="handleLogin()">ورود به پنل و ثبت حاضری</button>
+    <div style="margin-top:10px; font-size:0.75rem; color:var(--muted); text-align:center;">
+      رمز های پیش ‌فرض: رئیس (000) | معاون (1111) | کارمندان (444)
+    </div>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 18px;">
+      <div>
+        <strong id="userWelcome" style="color:var(--navy);">خوش آمدید</strong>
+        <span class="badge badge-ok" id="userRoleTag" style="margin-right:6px;"></span>
+        <div style="font-size:0.78rem; color:var(--green);" id="attInfo"></div>
+      </div>
+      <button class="btn btn-red btn-sm" onclick="handleLogout()">خروج از حساب</button>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:15px;">
+      <div class="widget">
+        <h4>💵 نرخ‌ های مصوب امروز</h4>
+        <p id="rateWidgetText">پرچون: 58 AFN | عمده: 55 AFN | تانکری: 760 USD</p>
+      </div>
+      <div class="widget">
+        <h4>⛽ موجودی مخازن LPG</h4>
+        <p id="tankWidgetText">40,000 کیلوگرام (آماده توزیع)</p>
+      </div>
+      <div class="widget">
+        <h4>🍽️ برنامه غذایی امروز</h4>
+        <p id="foodWidgetText">صبح: چای و نان | چاشت: قابلی پلو | شب: کباب</p>
+      </div>
+      <div class="widget">
+        <h4>🧹 نوبت تمیز کاری امروز</h4>
+        <p id="cleanWidgetText">مسئولین: نصیر خان و انور خان</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tabBill', this)">🧾 صدور ۳ نوع بل</button>
+      <button class="tab-btn" onclick="openTab('tabOps', this)">🛡️ گشت شبانه و گدام</button>
+      <button class="tab-btn" onclick="openTab('tabHR', this)">👆 تعهد نامه و شصت شفاف</button>
+      <button class="tab-btn" onclick="openTab('tabAI', this)">🤖 دستیار Gemini</button>
+      <button class="tab-btn" onclick="openTab('tabArchive', this)">📊 بایگانی و اکسل</button>
+      <button id="adminTabBtn" class="tab-btn hidden" onclick="openTab('tabAdmin', this)">👑 پنل مدیریت کلان</button>
+    </div>
+
+    <div id="tabBill" class="card">
+      <h3>صدور فاکتور فروش (روز مره ، قرار دادی ، عمده) با امضای لمسی</h3>
+      <div class="grid-3">
+        <div>
+          <label>نوع مشتری (انتخاب خودکار نرخ):</label>
+          <select id="billType" onchange="applyRateByType()">
+            <option value="RETAIL">۱. مشتری روزمره / پرچون (AFN)</option>
+            <option value="CONTRACT">۲. مشتری قرار دادی / هوتل (AFN)</option>
+            <option value="BULK">۳. مشتری عمده / تانکری (USD)</option>
+          </select>
+        </div>
+        <div>
+          <label>اسم مشتری یا شرکت:</label>
+          <input type="text" id="bCustName" placeholder="اسم مکمل مشتری" />
+        </div>
+        <div>
+          <label>شماره تماس مشتری (واتساپ):</label>
+          <input type="text" id="bCustPhone" placeholder="078XXXXXXX" />
+        </div>
+        <div>
+          <label>وزن خالص گاز (کیلوگرام یا تن):</label>
+          <input type="number" id="bWeight" value="10" oninput="calcBill()" />
+        </div>
+        <div>
+          <label>نرخ فی واحد (قفل‌شده):</label>
+          <input type="number" id="bPrice" value="58" readonly />
+        </div>
+        <div>
+          <label>واحد پول:</label>
+          <select id="bCurr" onchange="calcBill()">
+            <option value="AFN">افغانی (AFN)</option>
+            <option value="USD">دالر (USD)</option>
+          </select>
+        </div>
+        <div>
+          <label>مبلغ نقد پرداخت ‌شده:</label>
+          <input type="number" id="bPaid" value="580" oninput="calcBill()" />
+        </div>
+        <div>
+          <label>کد QR بالون / پلیت موتر:</label>
+          <input type="text" id="bExtra" placeholder="CYL-001 یا پلیت" />
+        </div>
+        <div>
+          <label>شماره سریال اختصاصی بل:</label>
+          <input type="text" id="bSerial" readonly />
+        </div>
+      </div>
+
+      <div style="background:#fef9c3; border:1px solid var(--gold); padding:10px; border-radius:8px; margin:12px 0; font-weight:bold;">
+        مبلغ کل: <span id="lblTotal" style="color:var(--navy);">580 AFN</span> |
+        باقی‌ مانده (قرض): <span id="lblRem" style="color:var(--red);">0 AFN</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="sig-box">
+          <label>✍️ امضا یا اثر شصت مشتری (طرف دوم):</label>
+          <canvas id="custSigCanvas" width="320" height="130"></canvas>
+          <button type="button" class="btn btn-sm" onclick="clearCanvas('custSigCanvas')">پاک کردن</button>
+        </div>
+        <div class="sig-box">
+          <label>✍️ امضای کارمند فروش (طرف اول):</label>
+          <canvas id="empSigCanvas" width="320" height="130"></canvas>
+          <button type="button" class="btn btn-sm" onclick="clearCanvas('empSigCanvas')">پاک کردن</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-green" onclick="saveBill()">💾 ثبت بل و ارسال به تلگرام</button>
+        <button class="btn" onclick="preparePrint('a4')">🖨️ چاپ رسمی A4</button>
+        <button class="btn btn-gold" onclick="preparePrint('80mm')">🧾 چاپ فیش 80mm</button>
+        <button class="btn btn-cyan" onclick="sendWhatsAppBill()">📱 ارسال در واتساپ</button>
+      </div>
+    </div>
+
+    <div id="tabOps" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <h3>🛡️ چک‌لیست ۶ نقطه‌ای گشت شبانه (هر ۲ ساعت)</h3>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">ویژه نوکریوال شب (EMP-007) — ثبت همراه با ساعت دقیق و GPS:</p>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۱. کنترول دروازه عمومی و قفل ‌ها</label>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۲. بررسی تانکر های اصلی و عدم نشتی</label>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۳. کنترول ساحه پر کاری سیکو و پمپ‌ ها</label>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۴. امنیت انبار بالون‌ های پر و خالی</label>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۵. وضعیت جنراتور و کپسول‌ های اطفائیه</label>
+          <label><input type="checkbox" class="patrol-chk" style="width:auto;" checked> ۶. کنترول موتر های توزیع در محوطه</label>
+          <input type="text" id="patrolNote" placeholder="توضیحات وضعیت (مثلاً: کاملاً امن و عادی)" style="margin-top:8px;" />
+          <button class="btn btn-green" style="width:100%; margin-top:8px;" onclick="submitPatrol()">ثبت گزارش گشت شبانه و ارسال تلگرام</button>
+        </div>
+        <div>
+          <h3>🛢️ ورود تانکر جدید به مخزن اصلی</h3>
+          <label>شماره پلیت تانکر:</label>
+          <input type="text" id="tankPlate" placeholder="مثلاً: KBL-8492" />
+          <label>مقدار گاز تخلیه ‌شده (کیلوگرام):</label>
+          <input type="number" id="tankAddKg" placeholder="مثلاً: 20000" />
+          <button class="btn btn-gold" style="width:100%; margin-top:8px;" onclick="addTankStock()">افزودن به موجودی مخازن</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tabHR" class="card hidden">
+      <h3>👆 تعهدنامه دو لایحه شرکت، ضمانت‌نامه و دانلود شصت شفاف (PNG)</h3>
+      <div class="policy-box">
+        <strong>• لایحه اول (ایمنی و انضباط):</strong> ممنوعیت مطلق آتش، پخت‌وپز و موبایل در فاصله ۱۵ متری تانکرها و سیکو؛ رعایت نوبت صفاکاری.<br>
+        <strong>• لایحه دوم (سیستم و محرمیت):</strong> ثبت بل با سریال اختصاصی، عدم تغییر نرخ روز و حفظ کامل محرمیت لیست مشتریان و حسابات.
+      </div>
+      <div class="grid-3">
+        <div>
+          <label>اسم ضامن معتبر (کفیل):</label>
+          <input type="text" id="hrGuarantor" placeholder="اسم و اسم ولد ضامن" />
+        </div>
+        <div>
+          <label>شماره تذکره و تماس ضامن:</label>
+          <input type="text" id="hrGuarInfo" placeholder="تذکره / 078XXXXXXX" />
+        </div>
+        <div>
+          <label>تایید قوانین:</label>
+          <select id="hrAgree">
+            <option value="YES">هر دو لایحه و ضمانت‌ نامه را قبول دارم</option>
+          </select>
+        </div>
+      </div>
+      <div class="sig-box" style="margin-top:12px;">
+        <label>اثر انگشت (شصت) یا امضا را اینجا ثبت کنید (پس‌ زمینه خودکار شفاف میشود):</label>
+        <canvas id="transparentThumbCanvas" width="350" height="140"></canvas>
+        <div style="margin-top:8px; display:flex; gap:8px; justify-content:center;">
+          <button type="button" class="btn btn-sm" onclick="clearCanvas('transparentThumbCanvas')">حذف کردن</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="downloadThumbPNG()">⬇️ دانلود شصت شفاف (PNG)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tabAI" class="card hidden">
+      <h3>🤖 دستیار هوشمند شرکت AAGC (مجهز به Gemini)</h3>
+      <div class="chat-box" id="aiChatBox">
+        <div class="msg msg-ai">سلام ! من دستیار هوشمند شرکت گاز مایع امین ‌الله احمدزی هستم . درباره نرخ گاز ، محاسبات فروش یا هر سوال عمومی بپرسید.</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="aiInput" placeholder="سوال خود را بنویسید..." onkeypress="if(event.key==='Enter') askGemini()" />
+        <button class="btn btn-gold" onclick="askGemini()">ارسال</button>
+      </div>
+    </div>
+
+    <div id="tabArchive" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>📊 بایگانی بل‌ های ثبت‌ شده در این دستگاه</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green btn-sm" onclick="exportCSV()">📥 دانلود اکسل (CSV)</button>
+          <button class="btn btn-cyan btn-sm" onclick="sendNightlySummary()">✈️ ارسال بیلان شبانه به تلگرام</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>سریال بل</th>
+            <th>مشتری</th>
+            <th>نوع</th>
+            <th>وزن</th>
+            <th>مبلغ کل</th>
+            <th>باقی</th>
+            <th>ثبت‌کننده</th>
+          </tr>
+        </thead>
+        <tbody id="archiveBody"></tbody>
+      </table>
+    </div>
+
+    <div id="tabAdmin" class="card hidden">
+      <h3>👑 پنل فرماندهی مدیریت (تعیین نرخ، غذا، تلگرام و Gemini)</h3>
+      <div class="grid-3">
+        <div>
+          <label>نرخ پرچون روز (AFN):</label>
+          <input type="number" id="admRetailRate" value="58" />
+        </div>
+        <div>
+          <label>نرخ قرار دادی / عمده ۱ (AFN):</label>
+          <input type="number" id="admContractRate" value="55" />
+        </div>
+        <div>
+          <label>نرخ عمده تانکری (USD):</label>
+          <input type="number" id="admBulkRate" value="760" />
+        </div>
+        <div>
+          <label>برنامه غذایی امروز:</label>
+          <input type="text" id="admFood" value="صبح: چای و نان | چاشت: قابلی پلو | شب: کباب" />
+        </div>
+        <div>
+          <label>مسئولین تمیز کاری امروز:</label>
+          <input type="text" id="admClean" value="نصیر خان و انور خان" />
+        </div>
+        <div>
+          <label>قفل اضطراری ثبت بل:</label>
+          <select id="admLock">
+            <option value="FALSE">باز (مجاز به ثبت)</option>
+            <option value="TRUE">قفل کامل (توقف ثبت)</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">🔌 تنظیمات اتصال ربات تلگرام و کلید های Gemini</h3>
+      <div class="grid-3">
+        <div>
+          <label>Telegram Bot Token:</label>
+          <input type="password" id="cfgTgToken" placeholder="123456:ABC-DEF..." />
+        </div>
+        <div>
+          <label>Telegram Group / Admin Chat ID:</label>
+          <input type="text" id="cfgTgChat" placeholder="-1001234567890" />
+        </div>
+        <div>
+          <label>Gemini API Key 1 (اصلی):</label>
+          <input type="password" id="cfgGem1" placeholder="AIzaSy..." />
+        </div>
+        <div>
+          <label>Gemini API Key 2 (پشتیبان ۱):</label>
+          <input type="password" id="cfgGem2" placeholder="AIzaSy..." />
+        </div>
+        <div>
+          <label>Gemini API Key 3 (پشتیبان ۲):</label>
+          <input type="password" id="cfgGem3" placeholder="AIzaSy..." />
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="saveAdminConfig()">💾 ذخیره و اعمال تنظیمات</button>
+        <button class="btn btn-cyan" onclick="testTelegram()">📨 تست اتصال تلگرام</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="printSection" class="hidden"></div>
+
+<footer>
+  کابل، ناحیه ۱۲، سرک عمومی ارزان قیمت، نزدیک سه‌راهی شهرک سلیم کاروان | شماره تماس: 0786868282 - 0791856932
+</footer>
+
+<script>
+  const STAFF = {
+    'EMP-001': { name: 'حاجی امین‌ الله احمدزی', role: 'Admin', pin: '0786', seqStart: 101 },
+    'EMP-002': { name: 'احمد الهام توخی', role: 'Deputy', pin: '7866', seqStart: 1001 },
+    'EMP-003': { name: 'حاجی صاحب همایون', role: 'Employee', pin: '078606', seqStart: 2001 },
+    'EMP-004': { name: 'نصیر خان سهاک', role: 'Employee', pin: '07866', seqStart: 4001 },
+    'EMP-005': { name: 'اعجاز خان بابک', role: 'Employee', pin: '1212', seqStart: 6001 },
+    'EMP-006': { name: 'انور خان', role: 'Driver', pin: '1515', seqStart: 8001 },
+    'EMP-007': { name: 'قاری خان عباس', role: 'Guard', pin: '1313', seqStart: 9001 }
+  };
+
+  let currentUser = null;
+  let bills = JSON.parse(localStorage.getItem('aagc_bills_v4') || '[]');
+  let tankStock = parseFloat(localStorage.getItem('aagc_tank_v4') || '40000');
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('liveClock').innerText = now.toLocaleDateString('fa-AF') + ' | ' + now.toLocaleTimeString('fa-AF');
+    const net = document.getElementById('netStatus');
+    net.className = navigator.onLine ? 'badge badge-ok' : 'badge badge-warn';
+    net.innerText = navigator.onLine ? '● آنلاین (متصل به تلگرام)' : '● آفلاین (ذخیره در گوشی)';
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  function refreshWidgets() {
+    const r = localStorage.getItem('cfg_retail') || '58';
+    const c = localStorage.getItem('cfg_contract') || '55';
+    const b = localStorage.getItem('cfg_bulk') || '760';
+    document.getElementById('rateWidgetText').innerText = `پرچون: ${r} AFN | عمده: ${c} AFN | تانکری: ${b} USD`;
+    document.getElementById('tankWidgetText').innerText = `${tankStock.toLocaleString()} کیلوگرام (آماده توزیع)`;
+    document.getElementById('tankSummaryTop').innerText = `موجودی مخازن: ${tankStock.toLocaleString()} KG`;
+    document.getElementById('foodWidgetText').innerText = localStorage.getItem('cfg_food') || 'صبح: چای و نان | چاشت: قابلی پلو | شب: کباب';
+    document.getElementById('cleanWidgetText').innerText = 'مسئولین: ' + (localStorage.getItem('cfg_clean') || 'نصیر خان و انور خان');
+  }
+
+  function handleLogin() {
+    const code = document.getElementById('loginCode').value;
+    const pin = document.getElementById('loginPin').value.trim();
+    const user = STAFF[code];
+    if (!user || user.pin !== pin) {
+      alert('رمز عبور اشتباه است!');
+      return;
+    }
+    currentUser = { code, ...user };
+    const timeStr = new Date().toLocaleTimeString('fa-AF');
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    document.getElementById('userWelcome').innerText = `خوش آمدید، ${user.name}`;
+    document.getElementById('userRoleTag').innerText = `${code} (${user.role})`;
+    document.getElementById('attInfo').innerText = `✅ حاضری شما در ساعت ${timeStr} ثبت شد.`;
+
+    if (user.role === 'Admin' || user.role === 'Deputy') {
+      document.getElementById('sosBtn').classList.remove('hidden');
+      document.getElementById('adminTabBtn').classList.remove('hidden');
+    } else {
+      document.getElementById('sosBtn').classList.add('hidden');
+      document.getElementById('adminTabBtn').classList.add('hidden');
+    }
+
+    loadAdminConfig();
+    refreshWidgets();
+    generateSerial();
+    applyRateByType();
+    renderArchive();
+    sendTelegramMsg(`✅ *ورود و ثبت حاضری*\n👤 کارمند: ${user.name} (${code})\n⏰ ساعت: ${timeStr}`);
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    document.getElementById('loginPin').value = '';
+  }
+
+  function openTab(tabId, btn) {
+    ['tabBill', 'tabOps', 'tabHR', 'tabAI', 'tabArchive', 'tabAdmin'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.remove('hidden');
+    btn.classList.add('active');
+    if (tabId === 'tabArchive') renderArchive();
+  }
+
+  function generateSerial() {
+    if (!currentUser) return;
+    let seq = parseInt(localStorage.getItem('seq_' + currentUser.code) || currentUser.seqStart);
+    document.getElementById('bSerial').value = `AAGC-${currentUser.code.slice(-3)}-${seq}`;
+  }
+
+  function applyRateByType() {
+    const type = document.getElementById('billType').value;
+    if (type === 'RETAIL') {
+      document.getElementById('bPrice').value = localStorage.getItem('cfg_retail') || 58;
+      document.getElementById('bCurr').value = 'AFN';
+    } else if (type === 'CONTRACT') {
+      document.getElementById('bPrice').value = localStorage.getItem('cfg_contract') || 55;
+      document.getElementById('bCurr').value = 'AFN';
+    } else {
+      document.getElementById('bPrice').value = localStorage.getItem('cfg_bulk') || 760;
+      document.getElementById('bCurr').value = 'USD';
+    }
+    calcBill();
+  }
+
+  function calcBill() {
+    const w = parseFloat(document.getElementById('bWeight').value) || 0;
+    const p = parseFloat(document.getElementById('bPrice').value) || 0;
+    const paid = parseFloat(document.getElementById('bPaid').value) || 0;
+    const curr = document.getElementById('bCurr').value;
+    const total = w * p;
+    const rem = total - paid;
+    document.getElementById('lblTotal').innerText = `${total.toLocaleString()} ${curr}`;
+    document.getElementById('lblRem').innerText = `${rem.toLocaleString()} ${curr}`;
+  }
+
+  function setupCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let draw = false;
+    const pos = e => {
+      const r = c.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) };
+    };
+    c.addEventListener('mousedown', e => { draw = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('mousemove', e => { if (!draw) return; const p = pos(e); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => draw = false);
+    c.addEventListener('touchstart', e => { e.preventDefault(); draw = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+    c.addEventListener('touchmove', e => { e.preventDefault(); if (!draw) return; const p = pos(e); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0B2545'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('touchend', () => draw = false);
+  }
+  ['custSigCanvas', 'empSigCanvas', 'transparentThumbCanvas'].forEach(setupCanvas);
+
+  function clearCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function downloadThumbPNG() {
+    const c = document.getElementById('transparentThumbCanvas');
+    const a = document.createElement('a');
+    a.download = `AAGC_Thumb_${currentUser ? currentUser.code : 'Staff'}.png`;
+    a.href = c.toDataURL('image/png');
+    a.click();
+  }
+
+  function saveBill() {
+    if (localStorage.getItem('cfg_lock') === 'TRUE') {
+      alert('🚨 سیستم توسط مدیریت کلان قفل شده است!');
+      return;
+    }
+    const cust = document.getElementById('bCustName').value.trim();
+    if (!cust) { alert('لطفاً اسم مشتری را وارد کنید.'); return; }
+
+    const serial = document.getElementById('bSerial').value;
+    const type = document.getElementById('billType').value;
+    const w = parseFloat(document.getElementById('bWeight').value) || 0;
+    const p = parseFloat(document.getElementById('bPrice').value) || 0;
+    const paid = parseFloat(document.getElementById('bPaid').value) || 0;
+    const curr = document.getElementById('bCurr').value;
+    const total = w * p;
+    const rem = total - paid;
+
+    const record = {
+      serial, cust, type, weight: w, price: p, total, paid, rem, curr,
+      emp: currentUser.code,
+      date: new Date().toLocaleString('fa-AF')
+    };
+
+    bills.unshift(record);
+    localStorage.setItem('aagc_bills_v4', JSON.stringify(bills));
+
+    const deductKg = (type === 'BULK') ? w * 1000 : w;
+    tankStock = Math.max(0, tankStock - deductKg);
+    localStorage.setItem('aagc_tank_v4', tankStock);
+    refreshWidgets();
+
+    let seq = parseInt(localStorage.getItem('seq_' + currentUser.code) || currentUser.seqStart) + 1;
+    localStorage.setItem('seq_' + currentUser.code, seq);
+    generateSerial();
+
+    const tgText = `🧾 *بل فروش جدید AAGC*\n` +
+      `🔢 سریال: \`${serial}\`\n` +
+      `👤 مشتری: *${cust}*\n` +
+      `⚖️ مقدار: *${w}* (${type})\n` +
+      `💰 مبلغ کل: *${total.toLocaleString()} ${curr}*\n` +
+      `💵 رسید: ${paid.toLocaleString()} | باقی: *${rem.toLocaleString()} ${curr}*\n` +
+      `⛽ موجودی تانک: ${tankStock.toLocaleString()} KG\n` +
+      `👨‍💼 صادرکننده: ${currentUser.name}`;
+
+    sendTelegramMsg(tgText);
+    alert(`✅ بل ${serial} با موفقیت ثبت شد!`);
+  }
+
+  function preparePrint(mode) {
+    const serial = document.getElementById('bSerial').value;
+    const cust = document.getElementById('bCustName').value || 'مشتری محترم';
+    const phone = document.getElementById('bCustPhone').value || '---';
+    const w = document.getElementById('bWeight').value;
+    const p = document.getElementById('bPrice').value;
+    const curr = document.getElementById('bCurr').value;
+    const total = (parseFloat(w)||0) * (parseFloat(p)||0);
+    const paid = parseFloat(document.getElementById('bPaid').value) || 0;
+    const rem = total - paid;
+    const custImg = document.getElementById('custSigCanvas').toDataURL();
+    const empImg = document.getElementById('empSigCanvas').toDataURL();
+
+    const area = document.getElementById('printSection');
+    area.classList.remove('hidden');
+
+    if (mode === 'a4') {
+      area.innerHTML = `
+        <div class="receipt-a4">
+          <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0B2545; padding-bottom:10px; margin-bottom:12px;">
+            <div><h2 style="margin:0;">شرکت گاز مایع امین ‌الله احمدزی (AAGC)</h2><small>اعتماد، کیفیت، رضایت</small></div>
+            <div style="text-align:left;"><strong>سریال: ${serial}</strong><br><small>${new Date().toLocaleDateString('fa-AF')}</small></div>
+          </div>
+          <p style="margin-bottom:10px;"><strong>مشتری:</strong> ${cust} | <strong>تماس:</strong> ${phone} | <strong>صادر کننده:</strong> ${currentUser.code}</p>
+          <table>
+            <thead><tr><th>شرح</th><th>مقدار</th><th>فی</th><th>مبلغ کل</th><th>پرداختی</th><th>باقیمانده</th></tr></thead>
+            <tbody><tr><td>گاز مایع LPG</td><td>${w}</td><td>${p} ${curr}</td><td><strong>${total.toLocaleString()} ${curr}</strong></td><td>${paid.toLocaleString()} ${curr}</td><td>${rem.toLocaleString()} ${curr}</td></tr></tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; margin-top:20px;">
+            <div>امضا/شصت مشتری:<br><img src="${custImg}" style="height:55px; border-bottom:1px solid #000;" /></div>
+            <div>امضا و مهر فروشنده:<br><img src="${empImg}" style="height:55px; border-bottom:1px solid #000;" /></div>
+          </div>
+          <p style="margin-top:15px; font-size:11px; text-align:center; border-top:1px solid #ccc; padding-top:6px;">
+            آدرس : کابل ، ناحیه ۱۲، سرک عمومی ارزان قیمت، نزدیک سه‌ راهی شهرک سلیم کاروان | تماس: 0780060606 - 0785858553
+          </p>
+        </div>`;
+    } else {
+      area.innerHTML = `
+        <div class="receipt-80mm">
+          <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+            <strong>شرکت گاز مایع امین‌الله احمدزی</strong><br>شماره بل: ${serial}
+          </div>
+          <div>مشتری: ${cust}</div>
+          <div>مقدار: ${w} × ${p} ${curr}</div>
+          <div><strong>کل: ${total.toLocaleString()} ${curr}</strong></div>
+          <div>رسید: ${paid} | باقی: ${rem}</div>
+          <div style="text-align:center; margin-top:8px; border-top:1px dashed #000; padding-top:4px;">تماس: 0786868282 - 0791856932</div>
+        </div>`;
+    }
+    window.print();
+    area.classList.add('hidden');
+  }
+
+  function sendWhatsAppBill() {
+    const phone = document.getElementById('bCustPhone').value.trim().replace(/^0/, '93');
+    const cust = document.getElementById('bCustName').value || 'مشتری گرامی';
+    const serial = document.getElementById('bSerial').value;
+    const total = document.getElementById('lblTotal').innerText;
+    const rem = document.getElementById('lblRem').innerText;
+    const msg = encodeURIComponent(`🧾 *بل دیجیتال شرکت گاز مایع امین ‌الله احمدزی (AAGC)*\nشماره: ${serial}\nمشتری: ${cust}\nمبلغ کل: ${total}\nباقیمانده: ${rem}\n📞 تماس: 0780060606 - 078585853`);
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  }
+
+  function submitPatrol() {
+    const chks = document.querySelectorAll('.patrol-chk:checked').length;
+    const note = document.getElementById('patrolNote').value || 'امن و عادی';
+    const send = gps => {
+      const msg = `🛡️ *گزارش گشت شبانه محوطه AAGC*\n👤 نوکریوال: ${currentUser.name} (${currentUser.code})\n✅ نقاط بررسی‌ شده: ${chks} از ۶ نقطه\n📝 وضعیت: ${note}\n📍 موقعیت: ${gps}\n⏰ ساعت: ${new Date().toLocaleTimeString('fa-AF')}`;
+      sendTelegramMsg(msg);
+      alert('✅ گزارش گشت شبانه ثبت و به تلگرام مدیریت ارسال شد.');
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => send(`${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`), () => send('آفلاین'));
+    } else send('آفلاین');
+  }
+
+  function addTankStock() {
+    const plate = document.getElementById('tankPlate').value || 'تانکر';
+    const kg = parseFloat(document.getElementById('tankAddKg').value) || 0;
+    if (kg <= 0) return alert('مقدار گاز را وارد کنید.');
+    tankStock += kg;
+    localStorage.setItem('aagc_tank_v4', tankStock);
+    refreshWidgets();
+    sendTelegramMsg(`🚛 *ورود تانکر جدید به مخزن*\nپلیت: ${plate}\nمقدار وارده: +${kg.toLocaleString()} KG\nموجودی جدید تانک: *${tankStock.toLocaleString()} KG*`);
+    alert('✅ موجودی مخازن به‌روز شد.');
+  }
+
+  function triggerSOS() {
+    if (!confirm('🚨 آیا آژیر وضعیت اضطراری (SOS) به تیم امنیتی و تلگرام ارسال شود؟')) return;
+    const send = gps => {
+      sendTelegramMsg(`🚨🚨 *هشدار وضعیت اضطراری (SOS)* 🚨🚨\nصادرکننده: *${currentUser.name}*\nموقعیت GPS: ${gps}\nتماس عاجل: 0780060606 - 0785858553`);
+      alert('🚨 هشدار SOS با موفقیت ارسال شد!');
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => send(`${p.coords.latitude},${p.coords.longitude}`), () => send('نامشخص'));
+    } else send('نامشخص');
+  }
+
+  function renderArchive() {
+    const tbody = document.getElementById('archiveBody');
+    tbody.innerHTML = bills.map(b => `
+      <tr>
+        <td><strong>${b.serial}</strong></td>
+        <td>${b.cust}</td>
+        <td>${b.type}</td>
+        <td>${b.weight}</td>
+        <td>${Number(b.total).toLocaleString()} ${b.curr}</td>
+        <td>${Number(b.rem).toLocaleString()}</td>
+        <td>${b.emp}</td>
+      </tr>`).join('');
+  }
+
+  function exportCSV() {
+    let csv = '\uFEFFسریال بل,تاریخ,مشتری,نوع,وزن,قیمت فی,مبلغ کل,پرداختی,باقی مانده,ارز,کارمند\n';
+    bills.forEach(b => {
+      csv += `${b.serial},"${b.date}","${b.cust}",${b.type},${b.weight},${b.price},${b.total},${b.paid},${b.rem},${b.curr},${b.emp}\n`;
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `AAGC_Report_${new Date().toLocaleDateString('en-CA')}.csv`;
+    a.click();
+  }
+
+  function sendNightlySummary() {
+    let afn = 0, usd = 0, kg = 0;
+    bills.forEach(b => {
+      kg += Number(b.weight) || 0;
+      if (b.curr === 'AFN') afn += Number(b.total) || 0;
+      if (b.curr === 'USD') usd += Number(b.total) || 0;
+    });
+    const msg = `📊 *گزارش جامع حسابات AAGC*\n` +
+      `🧾 تعداد بل ‌ها: ${bills.length}\n` +
+      `🇦🇫 مجموع فروش افغانی: *${afn.toLocaleString()} AFN*\n` +
+      `🇺🇸 مجموع فروش دالری: *${usd.toLocaleString()} USD*\n` +
+      `⛽ موجودی فعلی تانک: *${tankStock.toLocaleString()} KG*`;
+    sendTelegramMsg(msg);
+    alert('✈️ بیلان حسابات به تلگرام ارسال شد.');
+  }
+
+  function saveAdminConfig() {
+    localStorage.setItem('cfg_retail', document.getElementById('admRetailRate').value);
+    localStorage.setItem('cfg_contract', document.getElementById('admContractRate').value);
+    localStorage.setItem('cfg_bulk', document.getElementById('admBulkRate').value);
+    localStorage.setItem('cfg_food', document.getElementById('admFood').value);
+    localStorage.setItem('cfg_clean', document.getElementById('admClean').value);
+    localStorage.setItem('cfg_lock', document.getElementById('admLock').value);
+    localStorage.setItem('cfg_tg_token', document.getElementById('cfgTgToken').value.trim());
+    localStorage.setItem('cfg_tg_chat', document.getElementById('cfgTgChat').value.trim());
+    localStorage.setItem('cfg_gem1', document.getElementById('cfgGem1').value.trim());
+    localStorage.setItem('cfg_gem2', document.getElementById('cfgGem2').value.trim());
+    localStorage.setItem('cfg_gem3', document.getElementById('cfgGem3').value.trim());
+    refreshWidgets();
+    applyRateByType();
+    alert('✅ تمامی تنظیمات ذخیره و اعمال شدند.');
+  }
+
+  function loadAdminConfig() {
+    document.getElementById('admRetailRate').value = localStorage.getItem('cfg_retail') || 58;
+    document.getElementById('admContractRate').value = localStorage.getItem('cfg_contract') || 55;
+    document.getElementById('admBulkRate').value = localStorage.getItem('cfg_bulk') || 760;
+    document.getElementById('admFood').value = localStorage.getItem('cfg_food') || 'صبح: چای و نان | چاشت: قابلی پلو | شب: کباب';
+    document.getElementById('admClean').value = localStorage.getItem('cfg_clean') || 'نصیر خان و انور خان';
+    document.getElementById('admLock').value = localStorage.getItem('cfg_lock') || 'FALSE';
+    document.getElementById('cfgTgToken').value = localStorage.getItem('cfg_tg_token') || '';
+    document.getElementById('cfgTgChat').value = localStorage.getItem('cfg_tg_chat') || '';
+    document.getElementById('cfgGem1').value = localStorage.getItem('cfg_gem1') || '';
+    document.getElementById('cfgGem2').value = localStorage.getItem('cfg_gem2') || '';
+    document.getElementById('cfgGem3').value = localStorage.getItem('cfg_gem3') || '';
+  }
+
+  async function sendTelegramMsg(text) {
+    const token = localStorage.getItem('cfg_tg_token');
+    const chat = localStorage.getItem('cfg_tg_chat');
+    if (!token || !chat || !navigator.onLine) return;
+    try {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chat, text: text, parse_mode: 'Markdown' })
+      });
+    } catch (e) {}
+  }
+
+  async function testTelegram() {
+    const token = document.getElementById('cfgTgToken').value.trim();
+    const chat = document.getElementById('cfgTgChat').value.trim();
+    if (!token || !chat) return alert('ابتدا Token و Chat ID را وارد کنید.');
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chat, text: '✅ اتصال سیستم AAGC به ربات تلگرام با موفقیت برقرار شد!' })
+      });
+      const data = await res.json();
+      alert(data.ok ? '✅ پیام تست با موفقیت ارسال شد!' : '❌ خطا: ' + data.description);
+    } catch (e) {
+      alert('❌ خطا در اتصال اینترنت.');
+    }
+  }
+
+  async function askGemini() {
+    const input = document.getElementById('aiInput');
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    const box = document.getElementById('aiChatBox');
+    box.innerHTML += `<div class="msg msg-user">${q}</div>`;
+
+    const keys = [
+      localStorage.getItem('cfg_gem1'),
+      localStorage.getItem('cfg_gem2'),
+      localStorage.getItem('cfg_gem3')
+    ].filter(Boolean);
+
+    if (keys.length === 0) {
+      box.innerHTML += `<div class="msg msg-ai">لطفاً ابتدا کلید های Gemini API را در پنل مدیریت کلان ثبت کنید.</div>`;
+      return;
+    }
+
+    const prompt = `تو دستیار هوشمند شرکت گاز مایع امین‌ الله احمدزی (AAGC) هستی. شماره‌ های تماس: 0780060606 - 0785858553. موجودی مخازن فعلی: ${tankStock} کیلوگرام. به زبان فارسی روان پاسخ  بده: ${q}`;
+    let reply = null;
+
+    for (let k of keys) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${k}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+          reply = data.candidates[0].content.parts[0].text;
+          break;
+        }
+      } catch (e) {}
+    }
+
+    box.innerHTML += `<div class="msg msg-ai">${(reply || 'خطا در ارتباط با هوش مصنوعی . کلید ها یا اینترنت را بررسی کنید.').replace(/\n/g, '<br>')}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

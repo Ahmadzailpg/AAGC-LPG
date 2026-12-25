@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.ahmadzailpg.aagc",
+        "sha256_cert_fingerprints": ["C5:58:F9:81:61:59:35:29:D7:D2:9D:0E:BE:BE:57:E9:76:CE:4F:D2:81:8D:59:5E:C3:7F:66:21:22:4D:5D:EF"]
+      }
+    }]

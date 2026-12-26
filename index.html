@@ -109,7 +109,7 @@
         <img src="icon-192.png" alt="AAGC Logo" class="company-logo" />
         <div class="brand-text">
           <h1>شرکت گاز مایع امین ‌الله احمدزی (AAGC)</h1>
-          <p>اعتماد ، کیفیت ، رضایت | پرتال یکپارچه فرماندهی و دسترسی سریع ۴ فاز سیستم</p>
+          <p>اعتماد ، کیفیت ، رضایت | پرتال یکپارچه فرماندهی و دسترسی سریع ۵ فاز سیستم</p>
         </div>
       </div>
       <div class="header-info">
@@ -186,6 +186,20 @@
           </div>
           <a href="AAGC_Phase4_MasterBots_StealthBackup.html" class="launch-btn">ورود به فاز ۴ (ربات‌ها و بکاپ)</a>
         </div>
+        <div class="glass-card" style="border-color: #10B981;">
+          <div>
+            <span class="phase-tag" style="background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border-color: #10B981;">فاز پنجم • مینی‌اپ و تلگرام</span>
+            <div class="card-icon">📱</div>
+            <h3>کامیونیتی هوشمند، سفارش آنلاین و کنترل</h3>
+            <ul>
+              <li>مینی‌اپ اختصاصی تلگرام با جدول امتیازات (XP)</li>
+              <li>ثبت سفارش و پیگیری آنی کد توسط مشتریان</li>
+              <li>مدیریت دو ربات، قفل کانال و ضد لینک</li>
+              <li>پنل تنظیمات فوق امن متصل به گوگل شیت</li>
+            </ul>
+          </div>
+          <a href="AAGC_Telegram_Community.html" class="launch-btn" style="background: linear-gradient(135deg, #10B981, #059669); color: #fff;">ورود به فاز ۵ (کامیونیتی تلگرام)</a>
+        </div>
       </div>
       <div class="summary-strip">
         <div class="sum-item"><span>موجودی فعلی مخازن (LPG)</span><strong id="hubTankStock">40,000 KG</strong></div>
@@ -205,6 +219,9 @@
   </footer>
   <script src="aagc_sync.js"></script>
   <script>
+    // لینک Web App گوگل اسکریپت را برای ارسال خودکار هشدار SOS به تلگرام اینجا بگذارید
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUaGipyqFvvIJ9vU0IoWLInCGncUhLyFim5GDeNkFp7IhArHOGHxd37PJlDcDQaSIq2A/exec";
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
@@ -238,7 +255,17 @@
     loadHubStats();
     function triggerHubSOS() {
       if (confirm('🚨 آیا مطمئن هستید که میخواهید آژیر وضعیت اضطراری (SOS) را فعال کنید؟')) {
-        alert('🚨 هشدار وضعیت اضطراری (SOS) صادر شد! لطفاً فوراً با شماره 0780060606 یا 0785858553 تماس بگیرید.');
+        if (SCRIPT_URL && SCRIPT_URL.startsWith('http')) {
+          fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              source: 'AAGC_HUB',
+              action: 'TRIGGER_SOS',
+              time: new Date().toLocaleTimeString('fa-AF')
+            })
+          }).catch(() => {});
+        }
+        alert('🚨 هشدار وضعیت اضطراری (SOS) صادر و به تلگرام مدیریت ارسال شد! لطفاً فوراً با شماره 0780060606 یا 0785858553 تماس بگیرید.');
       }
     }
   </script>

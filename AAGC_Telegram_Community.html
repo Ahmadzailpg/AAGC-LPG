@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستم هوشمند و کنتورل تلگرام | AAGC</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --navy-dark: #050E1D; --navy: #0B2545; --blue: #134675;
+      --gold: #D4AF37; --gold-bright: #F3D06B; --emerald: #10B981;
+      --glass: rgba(255, 255, 255, 0.08); --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #134675 0%, #0B2545 50%, #050E1D 100%);
+      color: #fff; min-height: 100vh; padding: 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .back-btn {
+      text-decoration: none; background: rgba(255,255,255,0.1); color: var(--gold-bright);
+      border: 1px solid var(--gold); padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;
+    }
+    .role-badge {
+      padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold;
+      background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid var(--emerald);
+    }
+    .header-box {
+      background: rgba(5, 14, 29, 0.85); border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 16px;
+    }
+    .header-box h1 { font-size: 1.2rem; color: var(--gold-bright); margin-bottom: 4px; }
+    .header-box p { font-size: 0.8rem; color: #CBD5E1; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+    .tab-btn {
+      flex: 1; min-width: 110px; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass); color: #CBD5E1; font-weight: bold; font-size: 0.82rem; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold), #C49B27); color: var(--navy-dark); border-color: var(--gold-bright); }
+    .admin-only { display: none; }
+    .section { display: none; background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .section.active { display: block; }
+    h3 { color: var(--gold-bright); font-size: 1rem; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.8rem; color: #CBD5E1; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.4);
+      background: rgba(5, 14, 29, 0.9); color: #fff; font-size: 0.85rem;
+    }
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: bold;
+      background: linear-gradient(135deg, var(--gold), #C49B27); color: var(--navy-dark); font-size: 0.9rem; cursor: pointer; margin-top: 6px;
+    }
+    .btn-green { background: linear-gradient(135deg, #10B981, #059669); color: #fff; }
+    .leader-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: rgba(5,14,29,0.7); border-radius: 10px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .result-box {
+      margin-top: 14px; padding: 12px; border-radius: 10px; background: rgba(16,185,129,0.15);
+      border: 1px solid var(--emerald); font-size: 0.85rem; line-height: 1.7; display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <a href="index.html" class="back-btn">🏠 بازگشت به پرتال مرکزی AAGC</a>
+    <span id="roleBadge" class="role-badge">👤 عضو کامیونیتی</span>
+  </div>
+
+  <div class="header-box">
+    <h1 id="sysTitle">کامیونیتی هوشمند شرکت گاز مایع امین‌الله احمدزی</h1>
+    <p>مجموع اعضای ثبت‌شده در شبکه: <strong id="totalUsers" style="color:var(--gold-bright);">...</strong> نفر</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-order', this)">📝 ثبت سفارش / درخواست</button>
+    <button class="tab-btn" onclick="switchTab('tab-track', this)">🔍 پیگیری کد</button>
+    <button class="tab-btn" onclick="switchTab('tab-leader', this)">🏆 برترین‌ها (XP)</button>
+    <button class="tab-btn admin-only" onclick="switchTab('tab-settings', this)">⚙️ تنظیمات ربات‌ها</button>
+    <button class="tab-btn admin-only" onclick="switchTab('tab-broadcast', this)">📢 ارسال گروهی</button>
+  </div>
+
+  <!-- تب ۱: ثبت سفارش و درخواست -->
+  <div id="tab-order" class="section active">
+    <h3>📝 ثبت سفارش گاز مایع یا درخواست عضویت VIP</h3>
+    <div class="form-group">
+      <label>نام و تخلص / نام نمایندگی:</label>
+      <input type="text" id="ord_name" placeholder="مثلاً: احمدی - نمایندگی کارته‌نو" />
+    </div>
+    <div class="form-group">
+      <label>شماره تماس (واتساپ / موبایل):</label>
+      <input type="tel" id="ord_phone" placeholder="078XXXXXXX" />
+    </div>
+    <div class="form-group">
+      <label>نوع درخواست:</label>
+      <select id="ord_service">
+        <option value="سفارش عمده گاز مایع (LPG)">سفارش عمده گاز مایع (LPG)</option>
+        <option value="سفارش پرچون / بالون">سفارش پرچون / بالون</option>
+        <option value="درخواست نمایندگی فروش">درخواست نمایندگی فروش</option>
+        <option value="پیشنهاد یا شکایت مشتریان">پیشنهاد یا شکایت مشتریان</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>مقدار (کیلوگرم/تن) و آدرس دقیق:</label>
+      <textarea id="ord_notes" rows="3" placeholder="مقدار سفارش و آدرس تخلیه را بنویسید..."></textarea>
+    </div>
+    <button class="btn-primary btn-green" onclick="submitOrder()">✅ ثبت نهایی و دریافت کد پیگیری</button>
+    <div id="orderResult" class="result-box"></div>
+  </div>
+
+  <!-- تب ۲: پیگیری کد -->
+  <div id="tab-track" class="section">
+    <h3>🔍 استعلام وضعیت سفارش و درخواست</h3>
+    <div class="form-group">
+      <label>کد پیگیری خود را وارد کنید (مثال: AAGC-123456):</label>
+      <input type="text" id="track_code" placeholder="AAGC-XXXXXX" />
+    </div>
+    <button class="btn-primary" onclick="trackOrder()">🔎 بررسی وضعیت در سیستم</button>
+    <div id="trackResult" class="result-box"></div>
+  </div>
+
+  <!-- تب ۳: جدول برترین‌ها -->
+  <div id="tab-leader" class="section">
+    <h3>🏆 ۱۰ عضو برتر و فعال کامیونیتی AAGC</h3>
+    <div id="leaderboardList">در حال بارگذاری لیست برترین‌ها...</div>
+  </div>
+
+  <!-- تب ۴: تنظیمات (مخصوص ادمین) -->
+  <div id="tab-settings" class="section admin-only">
+    <h3>⚙️ تنظیمات کلان و خرد سیستم تلگرام</h3>
+    <div class="form-group">
+      <label>نام سیستم / کامیونیتی:</label>
+      <input type="text" id="System_Name" />
+    </div>
+    <div class="form-group">
+      <label>توکن ربات اول (ربات عمومی و خوشامدگویی):</label>
+      <input type="password" id="Bot1_Token" />
+    </div>
+    <div class="form-group">
+      <label>یوزرنیم ربات اول (بدون @):</label>
+      <input type="text" id="Bot1_Username" placeholder="KabulSmartApp_bot" />
+    </div>
+    <div class="form-group">
+      <label>توکن ربات دوم (ربات امنیت و کنترل):</label>
+      <input type="password" id="Bot2_Token" />
+    </div>
+    <div class="form-group">
+      <label>آیدی عددی ادمین اصلی (شما):</label>
+      <input type="text" id="Admin_Chat_ID" />
+    </div>
+    <div class="form-group">
+      <label>آیدی عددی گروپ (کامیونیتی):</label>
+      <input type="text" id="Group_Chat_ID" />
+    </div>
+    <div class="form-group">
+      <label>لینک مینی‌اپ در گیت‌هاب (WebApp_URL):</label>
+      <input type="text" id="WebApp_URL" />
+    </div>
+    <div class="form-group">
+      <label>قفل عضویت اجباری در کانال (Force_Join):</label>
+      <select id="Force_Join">
+        <option value="OFF">خاموش (OFF)</option>
+        <option value="ON">روشن (ON)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>آیدی عددی کانال (مثلاً -100123456):</label>
+      <input type="text" id="Channel_ID" />
+    </div>
+    <div class="form-group">
+      <label>یوزرنیم کانال (با @):</label>
+      <input type="text" id="Channel_Username" placeholder="@KabulSmart_Channel" />
+    </div>
+    <div class="form-group">
+      <label>پیام خوشامدگویی خودکار:</label>
+      <select id="Welcome_Status">
+        <option value="ON">روشن (ON)</option>
+        <option value="OFF">خاموش (OFF)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>سیستم ضد لینک خودکار:</label>
+      <select id="Anti_Link">
+        <option value="ON">فعال (ON)</option>
+        <option value="OFF">غیرفعال (OFF)</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="saveSettings()">💾 ذخیره تمام تنظیمات در گوگل شیت</button>
+  </div>
+
+  <!-- تب ۵: ارسال پیام گروهی (مخصوص ادمین) -->
+  <div id="tab-broadcast" class="section admin-only">
+    <h3>📢 ارسال اطلاعیه فوری به گروپ (توسط ربات اول)</h3>
+    <div class="form-group">
+      <label>متن اطلاعیه یا نرخ روز گاز:</label>
+      <textarea id="broadcast_msg" rows="4" placeholder="متن پیام خود را بنویسید..."></textarea>
+    </div>
+    <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+      <input type="checkbox" id="include_app_btn" checked style="width:auto;" />
+      <label for="include_app_btn" style="margin:0;">افزودن دکمه شیشه‌ای ورود به اپلیکیشن زیر پیام</label>
+    </div>
+    <button class="btn-primary btn-green" onclick="sendBroadcast()">🚀 ارسال پیام به گروپ</button>
+  </div>
+</div>
+
+<script>
+  // لینک Web App گوگل اسکریپت خود را اینجا قرار دهید
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUaGipyqFvvIJ9vU0IoWLInCGncUhLyFim5GDeNkFp7IhArHOGHxd37PJlDcDQaSIq2A/exec";
+
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) { tg.expand(); }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  let currentUid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id.toString() : (urlParams.get('uid') || '');
+
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    document.getElementById('ord_name').value = tg.initDataUnsafe.user.first_name || '';
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  window.onload = function() {
+    if (!SCRIPT_URL || !SCRIPT_URL.startsWith('http')) return;
+    fetch(`${SCRIPT_URL}?uid=${encodeURIComponent(currentUid)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          document.getElementById('totalUsers').innerText = data.totalUsers;
+          if (data.config.System_Name) {
+            document.getElementById('sysTitle').innerText = data.config.System_Name;
+          }
+
+          // رندر جدول برترین‌ها
+          const lbBox = document.getElementById('leaderboardList');
+          if (data.leaderboard && data.leaderboard.length > 0) {
+            lbBox.innerHTML = data.leaderboard.map((u, idx) => `
+              <div class="leader-item">
+                <div><strong>#${idx + 1} ${u.name}</strong> <span style="font-size:0.75rem; color:#94A3B8;">(${u.level})</span></div>
+                <div style="color:var(--gold-bright); font-weight:bold;">${u.points} XP</div>
+              </div>
+            `).join('');
+          } else {
+            lbBox.innerHTML = '<p style="font-size:0.85rem; color:#94A3B8;">هنوز امتیازی ثبت نشده است.</p>';
+          }
+
+          // باز کردن بخش‌های ادمین در صورت تایید سرور
+          if (data.isAdmin) {
+            document.getElementById('roleBadge').innerText = '👑 مدیر ارشد (Admin)';
+            document.getElementById('roleBadge').style.borderColor = '#D4AF37';
+            document.getElementById('roleBadge').style.color = '#F3D06B';
+            document.querySelectorAll('.admin-only').forEach(el => {
+              if (el.classList.contains('tab-btn')) el.style.display = 'inline-block';
+            });
+
+            const c = data.config;
+            ['System_Name','Bot1_Token','Bot1_Username','Bot2_Token','Admin_Chat_ID','Group_Chat_ID','WebApp_URL','Force_Join','Channel_ID','Channel_Username','Welcome_Status','Anti_Link'].forEach(k => {
+              if (document.getElementById(k) && c[k] !== undefined) document.getElementById(k).value = c[k];
+            });
+          }
+        }
+      }).catch(() => {});
+  };
+
+  function submitOrder() {
+    const fullName = document.getElementById('ord_name').value.trim();
+    const phone = document.getElementById('ord_phone').value.trim();
+    const service = document.getElementById('ord_service').value;
+    const notes = document.getElementById('ord_notes').value.trim();
+    if (!fullName || !phone) return alert('لطفاً نام و شماره تماس را وارد کنید.');
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ source: 'WEB_PANEL', action: 'SUBMIT_ORDER', fullName, phone, service, notes })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'order_created') {
+        const box = document.getElementById('orderResult');
+        box.style.display = 'block';
+        box.innerHTML = `✅ سفارش شما با موفقیت ثبت شد!<br>🔖 <strong>کد پیگیری شما: ${data.code}</strong><br>این کد را برای استعلام وضعیت نزد خود نگه دارید.`;
+      }
+    });
+  }
+
+  function trackOrder() {
+    const code = document.getElementById('track_code').value.trim();
+    if (!code) return alert('لطفاً کد پیگیری را وارد کنید.');
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ source: 'WEB_PANEL', action: 'TRACK_ORDER', code })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const box = document.getElementById('trackResult');
+      box.style.display = 'block';
+      if (data.status === 'found') {
+        box.innerHTML = `📅 تاریخ ثبت: ${data.date}<br>📋 جزئیات و وضعیت:<br><strong>${data.details}</strong>`;
+      } else {
+        box.innerHTML = '❌ سفارشی با این کد پیگیری یافت نشد.';
+      }
+    });
+  }
+
+  function saveSettings() {
+    let payloadData = {};
+    ['System_Name','Bot1_Token','Bot1_Username','Bot2_Token','Admin_Chat_ID','Group_Chat_ID','WebApp_URL','Force_Join','Channel_ID','Channel_Username','Welcome_Status','Anti_Link'].forEach(k => {
+      payloadData[k] = document.getElementById(k).value.trim();
+    });
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ source: 'WEB_PANEL', action: 'SAVE_SETTINGS', uid: currentUid, data: payloadData })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'saved') alert('✅ تمام تنظیمات با موفقیت در گوگل شیت ذخیره شد!');
+      else alert('❌ خطا در احراز هویت ادمین!');
+    });
+  }
+
+  function sendBroadcast() {
+    const message = document.getElementById('broadcast_msg').value.trim();
+    const includeBtn = document.getElementById('include_app_btn').checked;
+    if (!message) return alert('متن پیام را بنویسید!');
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ source: 'WEB_PANEL', action: 'SEND_BROADCAST', uid: currentUid, message, includeBtn })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'sent') {
+        alert('🚀 پیام با موفقیت به گروپ ارسال شد!');
+        document.getElementById('broadcast_msg').value = '';
+      }
+    });
+  }
+</script>
+</body>
+</html>

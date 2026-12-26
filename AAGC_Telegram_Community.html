@@ -200,7 +200,7 @@
     </div>
     <div class="form-group" style="display:flex; align-items:center; gap:8px;">
       <input type="checkbox" id="include_app_btn" checked style="width:auto;" />
-      <label for="include_app_btn" style="margin:0;">افزودن دکمه شیشه‌ای ورود به اپلیکیشن زیر پیام</label>
+      <label for="include_app_btn" style="margin:0;">افزودن دکمه شیشه‌ ای ورود به اپلیکیشن زیر پیام</label>
     </div>
     <button class="btn-primary btn-green" onclick="sendBroadcast()">🚀 ارسال پیام به گروپ</button>
   </div>
@@ -238,7 +238,7 @@
             document.getElementById('sysTitle').innerText = data.config.System_Name;
           }
 
-          // رندر جدول برترین‌ها
+          // رندر جدول برترین‌ ها
           const lbBox = document.getElementById('leaderboardList');
           if (data.leaderboard && data.leaderboard.length > 0) {
             lbBox.innerHTML = data.leaderboard.map((u, idx) => `
@@ -251,7 +251,7 @@
             lbBox.innerHTML = '<p style="font-size:0.85rem; color:#94A3B8;">هنوز امتیازی ثبت نشده است.</p>';
           }
 
-          // باز کردن بخش‌های ادمین در صورت تایید سرور
+          // باز کردن بخش‌ های ادمین در صورت تایید سرور
           if (data.isAdmin) {
             document.getElementById('roleBadge').innerText = '👑 مدیر ارشد (Admin)';
             document.getElementById('roleBadge').style.borderColor = '#D4AF37';
@@ -274,7 +274,7 @@
     const phone = document.getElementById('ord_phone').value.trim();
     const service = document.getElementById('ord_service').value;
     const notes = document.getElementById('ord_notes').value.trim();
-    if (!fullName || !phone) return alert('لطفاً نام و شماره تماس را وارد کنید.');
+    if (!fullName || !phone) return alert('لطفاً اسم و شماره تماس را وارد کنید.');
 
     fetch(SCRIPT_URL, {
       method: 'POST',
